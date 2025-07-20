@@ -69,8 +69,7 @@ class UserController extends Controller
 
         $user = User::create($validated);
 
-        return redirect()->route('users.index')
-            ->with('success', 'User berhasil dibuat!');
+        return redirect()->route('settings.users.index')->with('success', 'User berhasil dibuat!');
     }
 
     /**
@@ -115,8 +114,7 @@ class UserController extends Controller
 
         $user->update($validated);
 
-        return redirect()->route('users.index')
-            ->with('success', 'User berhasil diperbarui!');
+        return redirect()->route('settings.users.index')->with('success', 'User berhasil diperbarui!');
     }
 
     /**
@@ -138,8 +136,7 @@ class UserController extends Controller
 
         $user->delete();
 
-        return redirect()->route('users.index')
-            ->with('success', 'User berhasil dihapus!');
+        return redirect()->route('settings.users.index')->with('success', 'User berhasil dihapus!');
     }
 
     /**
