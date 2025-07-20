@@ -74,26 +74,6 @@ class PermissionsAndMenusSeeder extends Seeder
             'sort_order' => 2,
         ]);
 
-        // Menu untuk user management (belum ada route di web.php)
-        $userMenu = Menu::create([
-            'name' => 'users',
-            'display_name' => 'Manajemen User',
-            'icon' => 'fas fa-users',
-            'sort_order' => 4,
-            'is_active' => true,
-        ]);
-
-        Menu::create([
-            'name' => 'users.index',
-            'display_name' => 'Daftar User',
-            'route' => 'users.index',
-            'url' => '/users',
-            'parent_id' => $userMenu->id,
-            'sort_order' => 1,
-            'is_active' => true,
-        ]);
-
-
         $reportsMenu = Menu::create([
             'name' => 'reports',
             'display_name' => 'Laporan',
@@ -192,9 +172,9 @@ class PermissionsAndMenusSeeder extends Seeder
                 'projects.index',
                 'projects.create',
                 'settings',
-                'users.index',
-                'roles.index',
-                'permissions.index',
+                'users',
+                'roles',
+                'permissions',
                 'reports',
                 'reports.projects',
                 'reports.tasks',
