@@ -1,0 +1,78 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Izin')
+
+@section('content')
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">Tambah Izin Baru</h3>
+                </div>
+                <div class="card-body">
+                    <form action="{{ route('settings.permissions.store') }}" method="POST">
+                        @csrf
+                        
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nama Izin <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('name') is-invalid @enderror" 
+                                   id="name" name="name" value="{{ old('name') }}" 
+                                   placeholder="contoh: manage_users">
+                            <div class="form-text">Gunakan huruf kecil dan underscore. Contoh: manage_users, view_reports</div>
+                            @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="display_name" class="form-label">Nama Tampilan <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('display_name') is-invalid @enderror" 
+                                   id="display_name" name="display_name" value="{{ old('display_name') }}" 
+                                   placeholder="contoh: Kelola Pengguna">
+                            @error('display_name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="group" class="form-label">Grup <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('group') is-invalid @enderror" 
+                                   id="group" name="group" value="{{ old('group') }}" 
+                                   list="groupsList" placeholder="contoh: users">
+                            <datalist id="groupsList">
+                                @foreach($groups as $group)
+                                    <option value="{{ $group }}">
+                                @endforeach
+                            </datalist>
+                            <div class="form-text">Grup untuk mengelompokkan izin. Contoh: users, projects, settings</div>
+                            @error('group')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Deskripsi</label>
+                            <textarea class="form-control @error('description') is-invalid @enderror" 
+                                      id="description" name="description" rows="3" 
+                                      placeholder="Deskripsi singkat tentang izin ini...">{{ old('description') }}</textarea>
+                            @error('description')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ route('settings.permissions.index') }}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Simpan Izin
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

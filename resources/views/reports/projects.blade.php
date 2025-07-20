@@ -1,0 +1,155 @@
+@extends('layouts.app')
+
+@section('title', 'Laporan Proyek')
+
+@section('content')
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header Section -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Laporan Proyek</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                            <li class="breadcrumb-item active">Laporan Proyek</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="btn-group" role="group">
+                    <a href="{{ route('reports.projects.pdf') }}" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-file-pdf me-2"></i>Cetak PDF
+                    </a>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filter Laporan</h5>
+                </div>
+                <div class="card-body">
+                    <form action="{{ route('reports.projects') }}" method="GET" class="row g-3">
+                        <div class="col-md-3">
+                            <label for="status" class="form-label">Status</label>
+                            <select name="status" id="status" class="form-select">
+                                <option value="">Semua Status</option>
+                                <option value="planning" {{ request('status') == 'planning' ? 'selected' : '' }}>Planning</option>
+                                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                                <option value="on_hold" {{ request('status') == 'on_hold' ? 'selected' : '' }}>On Hold</option>
+                                <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>
+                                <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="priority" class="form-label">Prioritas</label>
+                            <select name="priority" id="priority" class="form-select">
+                                <option value="">Semua Prioritas</option>
+                                <option value="low" {{ request('priority') == 'low' ? 'selected' : '' }}>Low</option>
+                                <option value="medium" {{ request('priority') == 'medium' ? 'selected' : '' }}>Medium</option>
+                                <option value="high" {{ request('priority') == 'high' ? 'selected' : '' }}>High</option>
+                                <option value="urgent" {{ request('priority') == 'urgent' ? 'selected' : '' }}>Urgent</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary">Filter</button>
+                            <a href="{{ route('reports.projects') }}" class="btn btn-secondary ms-2">Reset</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Projects Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Daftar Proyek</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Nama Proyek</th>
+                                    <th>Project Manager</th>
+                                    <th>Status</th>
+                                    <th>Prioritas</th>
+                                    <th>Tanggal Mulai</th>
+                                    <th>Tanggal Selesai</th>
+                                    <th>Progress</th>
+                                    <th>Tugas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($projects as $project)
+                                <tr>
+                                    <td>
+                                        <a href="{{ route('projects.show', $project) }}" class="fw-bold text-decoration-none">
+                                            {{ $project->name }}
+                                        </a>
+                                    </td>
+                                    <td>{{ $project->projectManager->name ?? 'Tidak ada' }}</td>
+                                    <td>
+                                        @php
+                                            $statusColors = [
+                                                'planning' => 'secondary',
+                                                'active' => 'primary',
+                                                'on_hold' => 'warning',
+                                                'completed' => 'success',
+                                                'cancelled' => 'danger'
+                                            ];
+                                        @endphp
+                                        <span class="badge bg-{{ $statusColors[$project->status] ?? 'secondary' }}">
+                                            {{ ucfirst(str_replace('_', ' ', $project->status)) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @php
+                                            $priorityColors = [
+                                                'low' => 'success',
+                                                'medium' => 'warning',
+                                                'high' => 'danger',
+                                                'urgent' => 'dark'
+                                            ];
+                                        @endphp
+                                        <span class="badge bg-{{ $priorityColors[$project->priority] ?? 'secondary' }}">
+                                            {{ ucfirst($project->priority) }}
+                                        </span>
+                                    </td>
+                                    <td>{{ $project->start_date->format('d M Y') }}</td>
+                                    <td>{{ $project->end_date->format('d M Y') }}</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar {{ $project->stats['completion_percentage'] == 100 ? 'bg-success' : 'bg-primary' }}" 
+                                                role="progressbar" 
+                                                style="width: {{ $project->stats['completion_percentage'] }}%" 
+                                                aria-valuenow="{{ $project->stats['completion_percentage'] }}" 
+                                                aria-valuemin="0" 
+                                                aria-valuemax="100">
+                                                {{ $project->stats['completion_percentage'] }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <small class="text-muted">Total: {{ $project->stats['total_tasks'] }}</small>
+                                            <small class="text-success">Selesai: {{ $project->stats['completed_tasks'] }}</small>
+                                            <small class="text-warning">Pending: {{ $project->stats['pending_tasks'] }}</small>
+                                            <small class="text-danger">Terlambat: {{ $project->stats['overdue_tasks'] }}</small>
+                                        </div>
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr>
+                                    <td colspan="8" class="text-center">Tidak ada proyek yang ditemukan</td>
+                                </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
