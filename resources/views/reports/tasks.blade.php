@@ -32,9 +32,9 @@
                 <div class="card-body">
                     <form action="{{ route('reports.tasks') }}" method="GET" class="row g-3">
                         <div class="col-md-3">
-                            <label for="project_id" class="form-label">Proyek</label>
+                            <label for="project_id" class="form-label">Project</label>
                             <select name="project_id" id="project_id" class="form-select">
-                                <option value="">Semua Proyek</option>
+                                <option value="">Semua Project</option>
                                 @foreach ($projects as $project)
                                 <option value="{{ $project->id }}" {{ request('project_id') == $project->id ? 'selected' : '' }}>
                                     {{ $project->name }}
@@ -90,7 +90,7 @@
                             <thead>
                                 <tr>
                                     <th>Judul Tugas</th>
-                                    <th>Proyek</th>
+                                    <th>Project</th>
                                     <th>Ditugaskan Kepada</th>
                                     <th>Status</th>
                                     <th>Prioritas</th>

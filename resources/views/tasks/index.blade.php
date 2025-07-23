@@ -149,7 +149,7 @@
                             @else
                                 <div class="text-center py-4">
                                     <i class="fas fa-tasks fa-3x text-muted mb-3"></i>
-                                    <h6 class="text-muted">Tidak ada tugas di proyek ini</h6>
+                                    <h6 class="text-muted">Tidak ada tugas di project ini</h6>
                                 </div>
                             @endif
                         </div>

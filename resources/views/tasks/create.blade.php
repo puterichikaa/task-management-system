@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h1>Tambah Tugas Baru untuk Proyek: {{ $project->name }}</h1>
+    <h1>Tambah Tugas Baru untuk Project: {{ $project->name }}</h1>
 
     <form action="{{ route('projects.tasks.store', $project) }}" method="POST">
         @csrf

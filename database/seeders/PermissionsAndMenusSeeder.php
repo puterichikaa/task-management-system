@@ -85,7 +85,7 @@ class PermissionsAndMenusSeeder extends Seeder
 
         Menu::create([
             'name' => 'reports.projects',
-            'display_name' => 'Laporan Proyek',
+            'display_name' => 'Laporan Project',
             'icon' => 'fas fa-project-diagram',
             'route' => 'reports.projects',
             'url' => '/reports/projects',
@@ -254,7 +254,7 @@ $menus = [
     ],
     [
         'name' => 'permissions',
-        'display_name' => 'Manajemen Izin',
+        'display_name' => 'Manajemen Akses',
         'icon' => 'fas fa-key',
         'url' => '/settings/permissions',
         'parent_id' => null,

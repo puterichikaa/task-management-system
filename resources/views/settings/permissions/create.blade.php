@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Izin')
+@section('title', 'Tambah Akses')
 
 @section('content')
 <div class="container-fluid">
@@ -8,14 +8,14 @@
         <div class="col-md-8">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title mb-0">Tambah Izin Baru</h3>
+                    <h3 class="card-title mb-0">Tambah Akses Baru</h3>
                 </div>
                 <div class="card-body">
                     <form action="{{ route('settings.permissions.store') }}" method="POST">
                         @csrf
                         
                         <div class="mb-3">
-                            <label for="name" class="form-label">Nama Izin <span class="text-danger">*</span></label>
+                            <label for="name" class="form-label">Nama Akses <span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('name') is-invalid @enderror" 
                                    id="name" name="name" value="{{ old('name') }}" 
                                    placeholder="contoh: manage_users">
@@ -45,7 +45,7 @@
                                     <option value="{{ $group }}">
                                 @endforeach
                             </datalist>
-                            <div class="form-text">Grup untuk mengelompokkan izin. Contoh: users, projects, settings</div>
+                            <div class="form-text">Grup untuk mengelompokkan akses. Contoh: users, projects, settings</div>
                             @error('group')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -55,7 +55,7 @@
                             <label for="description" class="form-label">Deskripsi</label>
                             <textarea class="form-control @error('description') is-invalid @enderror" 
                                       id="description" name="description" rows="3" 
-                                      placeholder="Deskripsi singkat tentang izin ini...">{{ old('description') }}</textarea>
+                                      placeholder="Deskripsi singkat tentang akses ini...">{{ old('description') }}</textarea>
                             @error('description')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -66,7 +66,7 @@
                                 <i class="fas fa-arrow-left"></i> Kembali
                             </a>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-save"></i> Simpan Izin
+                                <i class="fas fa-save"></i> Simpan Akses
                             </button>
                         </div>
                     </form>

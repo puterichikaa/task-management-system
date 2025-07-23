@@ -116,25 +116,6 @@ class TaskController extends Controller
         ]);
     }
 
-
-    // public function store(Request $request, Project $project)
-    // {
-    //     $this->authorize('create', [Task::class, $project]);
-
-    //     $validated = $request->validate([
-    //         'title' => 'required|string|max:255',
-    //         'description' => 'nullable|string',
-    //         'assigned_to' => 'required|exists:users,id',
-    //         'due_date' => 'nullable|date',
-    //         'priority' => 'required|in:low,medium,high,urgent',
-    //     ]);
-
-    //     $task = $project->tasks()->create($validated + ['created_by' => Auth::id()]);
-
-    //     return redirect()->route('projects.show', $project)->with('success', 'Tugas berhasil ditambahkan.');
-    // }
-
-
     /**
      * Store a newly created task in storage.
      */
@@ -173,7 +154,7 @@ class TaskController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Task berhasil dibuat!');
+        return redirect()->route('projects.show', $project)->with('success', 'Task berhasil dibuat!');
     }
 
     /**
@@ -259,6 +240,6 @@ class TaskController extends Controller
             $task->delete();
         });
 
-        return back()->with('success', 'Task berhasil dihapus!');
+        return redirect()->route('projects.show', $project)->with('success', 'Task berhasil dihapus!');
     }
 }

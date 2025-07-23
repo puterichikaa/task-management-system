@@ -184,8 +184,7 @@ class ProjectController extends Controller
             $project->delete();
         });
 
-        return redirect()->route('projects.index')
-            ->with('success', 'Project berhasil dihapus!');
+        return redirect()->route('projects')->with('success', 'Project berhasil dihapus!');
     }
 
     /**

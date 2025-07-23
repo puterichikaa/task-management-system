@@ -40,7 +40,7 @@
                                         <option value="">Pilih Project Manager</option>
                                         @foreach($projectManagers as $pm)
                                             <option value="{{ $pm->id }}" {{ old('project_manager_id') == $pm->id ? 'selected' : '' }}>
-                                                {{ $pm->name }} ({{ $pm->team->name ?? 'No Team' }})
+                                                {{ $pm->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -153,7 +153,7 @@
                         </div>
                         
                         <div class="d-flex justify-content-between">
-                            <a href="{{ route('projects.index') }}" class="btn btn-secondary">
+                            <a href="{{ route('projects') }}" class="btn btn-secondary">
                                 <i class="fas fa-arrow-left me-2"></i>Kembali
                             </a>
                             <button type="submit" class="btn btn-primary">

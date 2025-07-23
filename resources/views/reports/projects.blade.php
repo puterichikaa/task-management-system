@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Laporan Proyek')
+@section('title', 'Laporan Project')
 
 @section('content')
 <div class="container-fluid">
@@ -9,17 +9,16 @@
             <!-- Header Section -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h1 class="h3 mb-1">Laporan Proyek</h1>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Laporan Proyek</li>
+                            <li class="breadcrumb-item active">Laporan Project</li>
                         </ol>
                     </nav>
                 </div>
-                <div class="btn-group" role="group">
-                    <a href="{{ route('reports.projects.pdf') }}" class="btn btn-primary" target="_blank">
-                        <i class="fas fa-file-pdf me-2"></i>Cetak PDF
+                <div>
+                    <a href="{{ route('reports.projects.export-with-tasks') }}" class="btn btn-sm btn-primary">
+                        <i class="fas fa-file-pdf"></i> Ekspor PDF
                     </a>
                 </div>
             </div>
@@ -30,20 +29,23 @@
                     <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filter Laporan</h5>
                 </div>
                 <div class="card-body">
-                    <form action="{{ route('reports.projects') }}" method="GET" class="row g-3">
-                        <div class="col-md-3">
-                            <label for="status" class="form-label">Status</label>
-                            <select name="status" id="status" class="form-select">
-                                <option value="">Semua Status</option>
-                                <option value="planning" {{ request('status') == 'planning' ? 'selected' : '' }}>Planning</option>
-                                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
-                                <option value="on_hold" {{ request('status') == 'on_hold' ? 'selected' : '' }}>On Hold</option>
-                                <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>
-                                <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
-                            </select>
+                    <form action="{{ route('reports.projects.export-with-tasks') }}" method="GET" class="row g-3">
+                        <div class="col-md-4 mt-3 me-5 row">
+                            <label for="status" class="col-sm-4 col-form-label">Status</label>
+                            <div class="col-sm-8">
+                                <select name="status" id="status" class="form-select">
+                                    <option value="">Semua Status</option>
+                                    <option value="planning" {{ request('status') == 'planning' ? 'selected' : '' }}>Planning</option>
+                                    <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                                    <option value="on_hold" {{ request('status') == 'on_hold' ? 'selected' : '' }}>On Hold</option>
+                                    <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>
+                                    <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="col-md-3">
-                            <label for="priority" class="form-label">Prioritas</label>
+                        <div class="col-md-4 mt-3 row">
+                            <label for="priority" class="col-sm-4 col-form-label">Prioritas</label>
+                            <div class="col-sm-8">
                             <select name="priority" id="priority" class="form-select">
                                 <option value="">Semua Prioritas</option>
                                 <option value="low" {{ request('priority') == 'low' ? 'selected' : '' }}>Low</option>
@@ -51,10 +53,12 @@
                                 <option value="high" {{ request('priority') == 'high' ? 'selected' : '' }}>High</option>
                                 <option value="urgent" {{ request('priority') == 'urgent' ? 'selected' : '' }}>Urgent</option>
                             </select>
+                            </div>
                         </div>
-                        <div class="col-md-3 d-flex align-items-end">
+                        <div class="col d-flex mt-3">
                             <button type="submit" class="btn btn-primary">Filter</button>
-                            <a href="{{ route('reports.projects') }}" class="btn btn-secondary ms-2">Reset</a>
+                            <a href="{{ route('projects') }}" class="btn btn-secondary ms-2">Reset</a>
+                            <a href="{{ route('projects.create') }}" class="btn btn-success ms-auto">Buat Project</a>
                         </div>
                     </form>
                 </div>
@@ -63,14 +67,14 @@
             <!-- Projects Table -->
             <div class="card">
                 <div class="card-header">
-                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Daftar Proyek</h5>
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Daftar Project</h5>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
                         <table class="table table-hover table-striped">
                             <thead>
                                 <tr>
-                                    <th>Nama Proyek</th>
+                                    <th>Nama Project</th>
                                     <th>Project Manager</th>
                                     <th>Status</th>
                                     <th>Prioritas</th>
@@ -141,7 +145,7 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="8" class="text-center">Tidak ada proyek yang ditemukan</td>
+                                    <td colspan="8" class="text-center">Tidak ada project yang ditemukan</td>
                                 </tr>
                                 @endforelse
                             </tbody>

@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Laporan Proyek</title>
+    <title>Laporan Project</title>
     <style>
         body { font-family: Arial, sans-serif; font-size: 12px; }
         h1 { text-align: center; font-size: 18px; margin-bottom: 20px; }
@@ -26,7 +26,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>Laporan Proyek</h1>
+        <h1>Laporan Project</h1>
         <p>Tanggal Cetak: {{ now()->format('d F Y H:i') }}</p>
         <p>Dicetak oleh: {{ $user->name }}</p>
     </div>
@@ -34,7 +34,7 @@
     <table>
         <thead>
             <tr>
-                <th>Nama Proyek</th>
+                <th>Nama Project</th>
                 <th>Project Manager</th>
                 <th>Status</th>
                 <th>Prioritas</th>
@@ -67,7 +67,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="8" class="text-center">Tidak ada proyek yang ditemukan</td>
+                <td colspan="8" class="text-center">Tidak ada project yang ditemukan</td>
             </tr>
             @endforelse
         </tbody>

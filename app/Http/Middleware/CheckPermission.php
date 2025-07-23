@@ -15,7 +15,7 @@ class CheckPermission
         }
 
         $user = Auth::user();
-        
+
         if (!$user->hasPermission($permission)) {
             abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
         }

@@ -33,7 +33,7 @@
         <thead>
             <tr>
                 <th>Judul Tugas</th>
-                <th>Proyek</th>
+                <th>Project</th>
                 <th>Ditugaskan Kepada</th>
                 <th>Status</th>
                 <th>Prioritas</th>

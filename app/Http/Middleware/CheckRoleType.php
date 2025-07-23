@@ -19,11 +19,11 @@ class CheckRoleType
     public function handle(Request $request, Closure $next, string $roleType)
     {
         $user = Auth::user();
-        
+
         if (!$user || !$user->role || $user->role->role_type !== $roleType) {
-            abort(403, 'Akses ditolak. Anda tidak memiliki izin yang diperlukan.');
+            abort(403, 'Akses ditolak. Anda tidak memiliki akses yang diperlukan.');
         }
-        
+
         return $next($request);
     }
 }
