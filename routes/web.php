@@ -77,9 +77,9 @@ Route::middleware('auth')->group(function () {
 
     // Report routes for managers
     Route::middleware(['auth', 'role_type:manager'])->group(function () {
-        Route::get('/projects', [ReportController::class, 'projectReport'])->name('projects')->middleware('role_type:manager');
+        // Route::get('/projects', [ReportController::class, 'projectReport'])->name('projects')->middleware('role_type:manager');
 
-        Route::get('/tasks', [ReportController::class, 'taskReport'])->name('tasks')->middleware('role_type:manager');
+        // Route::get('/tasks', [ReportController::class, 'taskReport'])->name('tasks')->middleware('role_type:manager');
 
         Route::get('/projects/pdf', [ReportController::class, 'generateProjectPdf'])->name('projects.pdf')->middleware('role_type:manager');
 
