@@ -19,7 +19,7 @@ class RoleController extends Controller
         $roles = Role::withCount(['users', 'permissions'])
             ->when(request('search'), function ($query, $search) {
                 $query->where('name', 'like', "%{$search}%")
-                      ->orWhere('display_name', 'like', "%{$search}%");
+                    ->orWhere('name', 'like', "%{$search}%");
             })
             ->latest()
             ->paginate(10);
@@ -78,7 +78,7 @@ class RoleController extends Controller
 
         $role->load(['permissions', 'users']);
         $permissionsByGroup = $role->permissions->groupBy('group');
-        
+
         return view('settings.roles.show', compact('role', 'permissionsByGroup'));
     }
 
@@ -91,7 +91,7 @@ class RoleController extends Controller
 
         $permissions = Permission::all()->groupBy('group');
         $rolePermissions = $role->permissions->pluck('id')->toArray();
-        
+
         return view('settings.roles.edit', compact('role', 'permissions', 'rolePermissions'));
     }
 
@@ -162,7 +162,7 @@ class RoleController extends Controller
 
         $permissions = Permission::all()->groupBy('group');
         $rolePermissions = $role->permissions->pluck('id')->toArray();
-        
+
         return view('settings.roles.permissions', compact('role', 'permissions', 'rolePermissions'));
     }
 

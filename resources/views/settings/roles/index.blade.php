@@ -7,18 +7,6 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h3 class="card-title mb-0">
-                        <i class="fas fa-user-tag mr-2"></i>
-                        Manajemen Role
-                    </h3>
-                    @can('create', App\Models\Role::class)
-                        <a href="{{ route('settings.roles.create') }}" class="btn btn-primary">
-                            <i class="fas fa-plus mr-1"></i>
-                            Tambah Role
-                        </a>
-                    @endcan
-                </div>
                 
                 <div class="card-body">
                     <!-- Filter Form -->
@@ -32,15 +20,22 @@
                                     <i class="fas fa-search mr-1"></i>
                                     Cari
                                 </button>
-                            </div>
-                            <div class="col-md-3">
                                 <a href="{{ route('settings.roles.index') }}" class="btn btn-outline-secondary">
                                     <i class="fas fa-times mr-1"></i>
                                     Reset
                                 </a>
                             </div>
+                            <div class="col-md-3 d-flex">
+                                @can('create', App\Models\Role::class)
+                                    <a href="{{ route('settings.roles.create') }}" class="btn btn-primary ms-auto">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Tambah Role
+                                    </a>
+                                @endcan
+                            </div>
                         </div>
                     </form>
+
 
                     <!-- Roles Table -->
                     <div class="table-responsive">
@@ -66,10 +61,10 @@
                                         </td>
                                         <td>{{ $role->description ?? '-' }}</td>
                                         <td>
-                                            <span class="badge badge-info">{{ $role->users_count }} user</span>
+                                            <span class="badge text-bg-info text-white">{{ $role->users_count }} user</span>
                                         </td>
                                         <td>
-                                            <span class="badge badge-success">{{ $role->permissions_count }} permission</span>
+                                            <span class="badge text-bg-success">{{ $role->permissions_count }} permission</span>
                                         </td>
                                         <td>{{ $role->created_at->format('d M Y') }}</td>
                                         <td>

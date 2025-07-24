@@ -7,12 +7,6 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title mb-0">
-                        <i class="fas fa-plus mr-2"></i>
-                        Tambah Role Baru
-                    </h3>
-                </div>
                 
                 <form method="POST" action="{{ route('settings.roles.store') }}">
                     @csrf

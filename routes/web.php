@@ -61,7 +61,7 @@ Route::middleware('auth')->group(function () {
 
         // Role Management
         Route::resource('roles', RoleController::class);
-        Route::get('roles/{role}/permissions', [RoleController::class, 'managePermissions'])->name('roles.permissions');
+        Route::get('roles/{role}/permissions', [RoleController::class, 'permissions'])->name('roles.permissions');
         Route::put('roles/{role}/permissions', [RoleController::class, 'updatePermissions'])->name('roles.permissions.update');
 
         // Permission Management
