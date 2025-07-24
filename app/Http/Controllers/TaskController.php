@@ -242,4 +242,29 @@ class TaskController extends Controller
 
         return redirect()->route('projects.show', $project)->with('success', 'Task berhasil dihapus!');
     }
+
+    /**
+     * Update dev_note via AJAX for team members.
+     */
+    public function updateDevNote(Request $request, Task $task)
+    {
+        $user = Auth::user();
+
+        if ($task->assigned_to !== $user->id) {
+            return response()->json(['error' => 'Unauthorized'], 403);
+        }
+
+        $validated = $request->validate([
+            'dev_note' => 'nullable|string|max:1000'
+        ]);
+
+        $task->update([
+            'dev_note' => $validated['dev_note']
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Catatan developer berhasil disimpan!'
+        ]);
+    }
 }

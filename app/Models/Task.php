@@ -14,6 +14,7 @@ class Task extends Model
     protected $fillable = [
         'title',
         'description',
+        'dev_note',
         'project_id',
         'assigned_to',
         'assigned_by',

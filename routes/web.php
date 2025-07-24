@@ -73,6 +73,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware(['auth', 'permission:view_tasks'])->group(function () {
         Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
         Route::patch('/tasks/{task}/status', [TaskController::class, 'updateStatus'])->name('tasks.update-status');
+        Route::patch('/tasks/{task}/dev-note', [TaskController::class, 'updateDevNote'])->name('tasks.update-dev-note');
     });
 
     // Report routes for managers

@@ -9,15 +9,15 @@
             <!-- Header Section -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <p class="text-muted">Kelola tugas-tugas yang ditugaskan kepada Anda</p>
+                    <p class="text-muted my-auto">Kelola tugas-tugas yang ditugaskan kepada Anda</p>
                 </div>
-                <div class="d-flex align-items-center">
+                <div class="d-flex align-items-center fs-4">
                     <div class="me-3">
-                        <small class="text-muted">Total Projects: </small>
+                        <span class="text-muted">Total Projects: </span>
                         <span class="badge bg-primary">{{ $projects->count() }}</span>
                     </div>
                     <div>
-                        <small class="text-muted">Total Tasks: </small>
+                        <span class="text-muted">Total Tasks: </span>
                         <span class="badge bg-info">{{ $projects->sum(function($p) { return $p->tasks->count(); }) }}</span>
                     </div>
                 </div>
@@ -28,12 +28,17 @@
                     <div class="card mb-4">
                         <div class="card-header">
                             <div class="row align-items-center">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <h5 class="mb-0">
                                         <i class="fas fa-project-diagram me-2 text-primary"></i>
                                         {{ $project->name }}
                                     </h5>
                                     <small class="text-muted">Project Manager: {{ $project->projectManager->name ?? 'N/A' }}</small>
+                                </div>
+                                <div class="col-md-2 d-flex">
+                                    <button class="btn btn-primary ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample-{{ $project->id }}" aria-expanded="false" aria-controls="collapseExample">
+                                        Lihat Task
+                                    </button>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="row text-center">
@@ -79,12 +84,13 @@
                         </div>
                         <div class="card-body">
                             @if($project->tasks->count() > 0)
-                                <div class="table-responsive">
+                                <div class="table-responsive collapse" id="collapseExample-{{ $project->id }}">
                                     <table class="table table-hover">
                                         <thead>
                                             <tr>
                                                 <th width="50">Status</th>
                                                 <th>Task</th>
+                                                <th>Catatan Developer</th>
                                                 <th width="100">Priority</th>
                                                 <th width="120">Due Date</th>
                                             </tr>
@@ -112,6 +118,15 @@
                                                                 <br><small class="text-danger"><i class="fas fa-exclamation-triangle"></i> Overdue</small>
                                                             @endif
                                                         </div>
+                                                    </td>
+                                                    <td>
+                                                        <textarea name="dev_note" 
+                                                                  id="dev_note_{{ $task->id }}" 
+                                                                  class="form-control dev-note-textarea" 
+                                                                  data-task-id="{{ $task->id }}"
+                                                                  cols="30" 
+                                                                  rows="2" 
+                                                                  placeholder="Tambahkan catatan developer...">{{ $task->dev_note }}</textarea>
                                                     </td>
                                                     <td>
                                                         @php
@@ -201,12 +216,73 @@
 .badge {
     font-size: 0.75em;
 }
+
+/* Dev note textarea styling */
+.dev-note-textarea {
+    resize: vertical;
+    min-height: 60px;
+    transition: border-color 0.3s ease;
+}
+
+.dev-note-textarea:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.border-success {
+    border-color: #198754 !important;
+}
+
+.border-danger {
+    border-color: #dc3545 !important;
+}
 </style>
 @endpush
 
 @push('scripts')
 <script>
 $(document).ready(function() {
+    let devNoteTimeout;
+    
+    // Handle dev_note auto-save
+    $('.dev-note-textarea').on('input', function() {
+        const taskId = $(this).data('task-id');
+        const devNote = $(this).val();
+        const textarea = $(this);
+        
+        // Clear previous timeout
+        clearTimeout(devNoteTimeout);
+        
+        // Set new timeout for auto-save (delay 1 second after user stops typing)
+        devNoteTimeout = setTimeout(function() {
+            $.ajax({
+                url: `/tasks/${taskId}/dev-note`,
+                method: 'PATCH',
+                data: {
+                    dev_note: devNote,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Add visual feedback
+                        textarea.addClass('border-success');
+                        setTimeout(function() {
+                            textarea.removeClass('border-success');
+                        }, 1000);
+                    }
+                },
+                error: function(xhr) {
+                    // Add error feedback
+                    textarea.addClass('border-danger');
+                    setTimeout(function() {
+                        textarea.removeClass('border-danger');
+                    }, 2000);
+                    console.error('Error saving dev note:', xhr.responseText);
+                }
+            });
+        }, 1000); // Auto-save after 1 second of inactivity
+    });
+    
     // Handle checkbox change for task completion
     $('.task-checkbox').change(function() {
         const taskId = $(this).data('task-id');
@@ -214,8 +290,10 @@ $(document).ready(function() {
         const newStatus = isChecked ? 'done' : 'todo';
         const row = $(this).closest('.task-row');
         const title = row.find('.task-title');
+        
         // Disable checkbox while processing
         $(this).prop('disabled', true);
+        
         $.ajax({
             url: `/tasks/${taskId}/status`,
             method: 'PATCH',
