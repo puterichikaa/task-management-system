@@ -40,7 +40,7 @@
                                                     <h6 class="mb-0">
                                                         <i class="fas fa-folder mr-2"></i>
                                                         {{ ucfirst($group) }}
-                                                        <span class="badge badge-secondary ml-2">{{ $groupPermissions->count() }}</span>
+                                                        <span class="badge bg-secondary ml-2">{{ $groupPermissions->count() }}</span>
                                                     </h6>
                                                     <div>
                                                         <button type="button" class="btn btn-sm btn-outline-primary select-group" 
@@ -66,7 +66,7 @@
                                                         <label class="form-check-label" for="perm_{{ $permission->id }}">
                                                             <strong>{{ $permission->display_name }}</strong>
                                                             @if($permission->is_system)
-                                                                <span class="badge badge-warning ml-1">System</span>
+                                                                <span class="badge bg-warning ml-1">System</span>
                                                             @endif
                                                             @if($permission->description)
                                                                 <br>

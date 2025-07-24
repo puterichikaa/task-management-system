@@ -83,13 +83,13 @@
                                         </td>
                                         <td>{{ $user->email }}</td>
                                         <td>
-                                            <span class="badge badge-info">{{ $user->role->display_name }}</span>
+                                            <span class="badge bg-info">{{ $user->role->name }}</span>
                                         </td>
                                         <td>
                                             @if($user->is_active)
-                                                <span class="badge badge-success">Aktif</span>
+                                                <span class="badge bg-success">Aktif</span>
                                             @else
-                                                <span class="badge badge-danger">Nonaktif</span>
+                                                <span class="badge bg-danger">Nonaktif</span>
                                             @endif
                                         </td>
                                         <td>{{ $user->created_at->format('d M Y') }}</td>

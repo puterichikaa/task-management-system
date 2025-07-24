@@ -36,23 +36,19 @@
                                     <td>{{ $role->name }}</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Nama Tampilan:</strong></td>
-                                    <td>{{ $role->display_name }}</td>
-                                </tr>
-                                <tr>
                                     <td><strong>Deskripsi:</strong></td>
                                     <td>{{ $role->description ?? '-' }}</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Jumlah User:</strong></td>
                                     <td>
-                                        <span class="badge badge-primary">{{ $role->users->count() }} user</span>
+                                        <span class="badge bg-primary">{{ $role->users->count() }} user</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><strong>Jumlah Permission:</strong></td>
                                     <td>
-                                        <span class="badge badge-info">{{ $role->permissions->count() }} permission</span>
+                                        <span class="badge bg-info">{{ $role->permissions->count() }} permission</span>
                                     </td>
                                 </tr>
                             </table>
@@ -69,7 +65,7 @@
                                                 <br>
                                                 <small class="text-muted">{{ $user->email }}</small>
                                             </div>
-                                            <span class="badge badge-{{ $user->is_active ? 'success' : 'secondary' }}">
+                                            <span class="badge bg-{{ $user->is_active ? 'success' : 'secondary' }}">
                                                 {{ $user->is_active ? 'Aktif' : 'Tidak Aktif' }}
                                             </span>
                                         </div>
