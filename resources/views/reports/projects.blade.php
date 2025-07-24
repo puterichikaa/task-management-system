@@ -57,7 +57,7 @@
                         </div>
                         <div class="col d-flex mt-3">
                             <button type="submit" class="btn btn-primary">Filter</button>
-                            <a href="{{ route('projects') }}" class="btn btn-secondary ms-2">Reset</a>
+                            <a href="{{ route('projects.index') }}" class="btn btn-secondary ms-2">Reset</a>
                             <a href="{{ route('projects.create') }}" class="btn btn-success ms-auto">Buat Project</a>
                         </div>
                     </form>

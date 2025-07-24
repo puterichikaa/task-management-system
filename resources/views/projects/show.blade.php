@@ -12,7 +12,7 @@
                     <h1 class="h3 mb-1">{{ $project->name }}</h1>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{ route('projects') }}">Project</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('projects.index') }}">Project</a></li>
                             <li class="breadcrumb-item active">{{ $project->name }}</li>
                         </ol>
                     </nav>

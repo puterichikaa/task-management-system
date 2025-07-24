@@ -175,7 +175,7 @@
                                 <a href="{{ route('projects.show', $project) }}" class="btn btn-secondary">
                                     <i class="fas fa-arrow-left me-2"></i>Kembali
                                 </a>
-                                <a href="{{ route('projects') }}" class="btn btn-outline-secondary">
+                                <a href="{{ route('projects.index') }}" class="btn btn-outline-secondary">
                                     <i class="fas fa-list me-2"></i>Daftar Project
                                 </a>
                             </div>
