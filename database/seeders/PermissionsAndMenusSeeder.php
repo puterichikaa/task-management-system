@@ -102,7 +102,7 @@ class PermissionsAndMenusSeeder extends Seeder
             'url' => '/reports/tasks',
             'parent_id' => $reportsMenu->id,
             'sort_order' => 2,
-            'is_active' => true,
+            'is_active' => false,
         ]);
 
         // Assign permissions and menus to roles

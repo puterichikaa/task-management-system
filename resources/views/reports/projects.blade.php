@@ -17,14 +17,14 @@
                     </nav>
                 </div>
                 <div>
-                    <a href="{{ route('reports.projects.export-with-tasks') }}" class="btn btn-sm btn-primary">
+                    <a href="{{ route('reports.projects.export-with-tasks') }}" class="btn btn-lg btn-primary">
                         <i class="fas fa-file-pdf"></i> Ekspor PDF
                     </a>
                 </div>
             </div>
 
             <!-- Filter Section -->
-            <div class="card mb-4">
+            {{-- <div class="card mb-4">
                 <div class="card-header">
                     <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filter Laporan</h5>
                 </div>
@@ -62,7 +62,7 @@
                         </div>
                     </form>
                 </div>
-            </div>
+            </div> --}}
 
             <!-- Projects Table -->
             <div class="card">
