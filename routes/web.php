@@ -52,15 +52,19 @@ Route::middleware('auth')->group(function () {
         Route::post('projects/{project}/tasks/{task}/comments', [TaskController::class, 'addComment'])->name('projects.tasks.comments.store');
     });
 
+    // Settings Routes
     Route::middleware(['auth', 'permission:manage_settings'])->prefix('settings')->name('settings.')->group(function () {
+        // User Management
         Route::resource('users', UserController::class);
         Route::post('users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('users.reset-password')->middleware('can:edit_users');
         Route::post('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle-status')->middleware('can:edit_users');
 
+        // Role Management
         Route::resource('roles', RoleController::class);
         Route::get('roles/{role}/permissions', [RoleController::class, 'managePermissions'])->name('roles.permissions');
         Route::put('roles/{role}/permissions', [RoleController::class, 'updatePermissions'])->name('roles.permissions.update');
 
+        // Permission Management
         Route::resource('permissions', PermissionController::class);
         Route::get('permissions-by-group', [PermissionController::class, 'getByGroup'])->name('permissions.by-group');
     });
@@ -72,7 +76,7 @@ Route::middleware('auth')->group(function () {
     });
 
     // Report routes for managers
-    Route::middleware(['auth'])->prefix('reports')->name('reports.')->group(function () {
+    Route::middleware(['auth', 'role_type:manager'])->group(function () {
         Route::get('/projects', [ReportController::class, 'projectReport'])->name('projects')->middleware('role_type:manager');
 
         Route::get('/tasks', [ReportController::class, 'taskReport'])->name('tasks')->middleware('role_type:manager');
@@ -80,5 +84,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/projects/pdf', [ReportController::class, 'generateProjectPdf'])->name('projects.pdf')->middleware('role_type:manager');
 
         Route::get('/tasks/pdf', [ReportController::class, 'generateTaskPdf'])->name('tasks.pdf')->middleware('role_type:manager');
+
+        Route::get('/reports/projects/export-with-tasks', [ReportController::class, 'generateProjectWithTasksPdf'])->name('reports.projects.export-with-tasks');
     });
 });
