@@ -86,7 +86,7 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="mb-0"><i class="fas fa-project-diagram me-2"></i>Project Terbaru</h5>
-                        <a href="#" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+                        <a href="{{ route('projects.index') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
                     </div>
                     <div class="card-body">
                         @forelse($recent_projects as $project)
@@ -112,7 +112,7 @@
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Tugas Terbaru</h5>
-                        <a href="#" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+                        <a href="{{ route('tasks.index') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
                     </div>
                     <div class="card-body">
                         @forelse($recent_tasks as $task)
@@ -121,7 +121,7 @@
                                     <h6 class="mb-1">{{ $task->title }}</h6>
                                     <small class="text-muted">{{ $task->project->name ?? 'No Project' }}</small>
                                 </div>
-                                <span class="badge bg-{{ $task->status === 'completed' ? 'success' : 'secondary' }}">
+                                <span class="badge bg-{{ $task->status === 'done' ? 'success' : 'danger' }}">
                                     {{ ucfirst(str_replace('_', ' ', $task->status)) }}
                                 </span>
                             </div>
@@ -145,7 +145,7 @@
                     <div class="row">
                         @if($user->hasPermission('create_projects'))
                             <div class="col-md-3 mb-2">
-                                <a href="#" class="btn btn-outline-primary w-100">
+                                <a href="{{ route('projects.create') }}" class="btn btn-outline-primary w-100">
                                     <i class="fas fa-plus me-2"></i>Buat Project
                                 </a>
                             </div>
@@ -153,7 +153,7 @@
                         
                         @if($user->hasPermission('view_projects'))
                             <div class="col-md-3 mb-2">
-                                <a href="#" class="btn btn-outline-info w-100">
+                                <a href="{{ route('projects.index') }}" class="btn btn-outline-info w-100">
                                     <i class="fas fa-eye me-2"></i>Lihat Project
                                 </a>
                             </div>
@@ -161,7 +161,7 @@
                         
                         @if($user->isInTeam())
                             <div class="col-md-3 mb-2">
-                                <a href="#" class="btn btn-outline-success w-100">
+                                <a href="{{ route('tasks.index') }}" class="btn btn-outline-success w-100">
                                     <i class="fas fa-tasks me-2"></i>Tugas Saya
                                 </a>
                             </div>

@@ -63,22 +63,6 @@ class Role extends Model
     }
 
     /**
-     * Scope untuk role saja (bukan team)
-     */
-    public function scopeRoleOnly($query)
-    {
-        return $query->where('team_type', 'role');
-    }
-
-    /**
-     * Scope untuk team saja (bukan role)
-     */
-    public function scopeTeamOnly($query)
-    {
-        return $query->where('team_type', 'team');
-    }
-
-    /**
      * Scope untuk role/team yang aktif
      */
     public function scopeActive($query)
@@ -91,14 +75,6 @@ class Role extends Model
      */
     public function isTeam(): bool
     {
-        return $this->team_type === 'team';
-    }
-
-    /**
-     * Check if this is a role
-     */
-    public function isRole(): bool
-    {
-        return $this->team_type === 'role';
+        return $this->role_type === 'team';
     }
 }
