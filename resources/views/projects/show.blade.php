@@ -38,223 +38,96 @@
 
             <div class="row">
                 <!-- Project Info Card -->
-                <div class="col-lg-8">
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informasi Project</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label fw-bold">Nama Project</label>
-                                        <p class="mb-0">{{ $project->name }}</p>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label fw-bold">Status</label>
-                                        <div>
-                                            @php
-                                                $statusColors = [
-                                                    'planning' => 'secondary',
-                                                    'active' => 'primary',
-                                                    'on_hold' => 'warning',
-                                                    'completed' => 'success',
-                                                    'cancelled' => 'danger'
-                                                ];
-                                            @endphp
-                                            <span class="badge bg-{{ $statusColors[$project->status] ?? 'secondary' }} fs-6">
-                                                {{ ucfirst(str_replace('_', ' ', $project->status)) }}
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label fw-bold">Prioritas</label>
-                                        <div>
-                                            @php
-                                                $priorityColors = [
-                                                    'low' => 'success',
-                                                    'medium' => 'warning',
-                                                    'high' => 'danger',
-                                                    'urgent' => 'dark'
-                                                ];
-                                            @endphp
-                                            <span class="badge bg-{{ $priorityColors[$project->priority] ?? 'secondary' }} fs-6">
-                                                {{ ucfirst($project->priority) }}
-                                            </span>
-                                        </div>
-                                    </div>
-                                    @if($project->budget)
-                                        <div class="mb-3">
-                                            <label class="form-label fw-bold">Budget</label>
-                                            <p class="mb-0">Rp {{ number_format($project->budget, 0, ',', '.') }}</p>
-                                        </div>
-                                    @endif
+                <div class="card col-lg-8 mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informasi Project</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Nama Project</label>
+                                    <p class="mb-0">{{ $project->name }}</p>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Status</label>
+                                    <div>
+                                        @php
+                                            $statusColors = [
+                                                'planning' => 'secondary',
+                                                'active' => 'primary',
+                                                'on_hold' => 'warning',
+                                                'completed' => 'success',
+                                                'cancelled' => 'danger'
+                                            ];
+                                        @endphp
+                                        <span class="badge bg-{{ $statusColors[$project->status] ?? 'secondary' }} fs-6">
+                                            {{ ucfirst(str_replace('_', ' ', $project->status)) }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Prioritas</label>
+                                    <div>
+                                        @php
+                                            $priorityColors = [
+                                                'low' => 'success',
+                                                'medium' => 'warning',
+                                                'high' => 'danger',
+                                                'urgent' => 'dark'
+                                            ];
+                                        @endphp
+                                        <span class="badge bg-{{ $priorityColors[$project->priority] ?? 'secondary' }} fs-6">
+                                            {{ ucfirst($project->priority) }}
+                                        </span>
+                                    </div>
+                                </div>
+                                @if($project->budget)
                                     <div class="mb-3">
-                                        <label class="form-label fw-bold">Project Manager</label>
-                                        <div class="d-flex align-items-center">
-                                            <div class="avatar-sm bg-primary rounded-circle d-flex align-items-center justify-content-center me-2">
-                                                <i class="fas fa-user text-white"></i>
-                                            </div>
-                                            <div>
-                                                <div class="fw-medium">{{ $project->projectManager->name ?? 'N/A' }}</div>
-                                                <small class="text-muted">{{ $project->projectManager->email ?? '' }}</small>
-                                            </div>
+                                        <label class="form-label fw-bold">Budget</label>
+                                        <p class="mb-0">Rp {{ number_format($project->budget, 0, ',', '.') }}</p>
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Project Manager</label>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm bg-primary rounded-circle d-flex align-items-center justify-content-center me-2">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-medium">{{ $project->projectManager->name ?? 'N/A' }}</div>
+                                            <small class="text-muted">{{ $project->projectManager->email ?? '' }}</small>
                                         </div>
                                     </div>
-                                    <div class="mb-3">
-                                        <label class="form-label fw-bold">Tanggal Mulai</label>
-                                        <p class="mb-0">{{ $project->start_date->format('d M Y') }}</p>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label fw-bold">Tanggal Selesai</label>
-                                        <p class="mb-0">{{ $project->end_date->format('d M Y') }}</p>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label fw-bold">Dibuat Oleh</label>
-                                        <p class="mb-0">{{ $project->creator->name ?? 'N/A' }}</p>
-                                        <small class="text-muted">{{ $project->created_at->format('d M Y H:i') }}</small>
-                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Tanggal Mulai</label>
+                                    <p class="mb-0">{{ $project->start_date->format('d M Y') }}</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Tanggal Selesai</label>
+                                    <p class="mb-0">{{ $project->end_date->format('d M Y') }}</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Dibuat Oleh</label>
+                                    <p class="mb-0">{{ $project->creator->name ?? 'N/A' }}</p>
+                                    <small class="text-muted">{{ $project->created_at->format('d M Y H:i') }}</small>
                                 </div>
                             </div>
-                            @if($project->description)
-                                <div class="mt-3">
-                                    <label class="form-label fw-bold">Deskripsi</label>
-                                    <p class="mb-0">{{ $project->description }}</p>
-                                </div>
-                            @endif
                         </div>
-                    </div>
-
-                    <!-- Tasks Section -->
-                    <div class="card">
-                        <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Daftar Tugas</h5>
-                            @can('create', [App\Models\Task::class, $project])
-                                <a href="{{ route('projects.tasks.create', $project) }}" class="btn btn-sm btn-primary">
-                                    <i class="fas fa-plus me-1"></i>Tambah Tugas
-                                </a>
-                            @endcan
-                        </div>
-                        <div class="card-body">
-                            @if($project->tasks->count() > 0)
-                                <div class="table-responsive">
-                                    <table class="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>Tugas</th>
-                                                <th>Assigned To</th>
-                                                <th>Status</th>
-                                                <th>Prioritas</th>
-                                                <th>Due Date</th>
-                                                <th>Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach($tasks as $task)
-                                                <tr>
-                                                    <td>
-                                                        <div>
-                                                            <strong>{{ $task->title }}</strong>
-                                                            @if($task->description)
-                                                                <br><small class="text-muted">{{ Str::limit($task->description, 50) }}</small>
-                                                            @endif
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        @if($task->assignedUser)
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="avatar-sm bg-primary rounded-circle d-flex align-items-center justify-content-center me-2">
-                                                                    <i class="fas fa-user text-white"></i>
-                                                                </div>
-                                                                <div>
-                                                                    <div class="fw-medium">{{ $task->assignedUser->name }}</div>
-                                                                    <small class="text-muted">{{ $task->assignedUser->role->name ?? 'N/A' }}</small>
-                                                                </div>
-                                                            </div>
-                                                        @else
-                                                            <span class="text-muted">Belum ditugaskan</span>
-                                                        @endif
-                                                    </td>
-                                                    <td>
-                                                        @php
-                                                            $statusColors = [
-                                                                'todo' => 'secondary',
-                                                                'in_progress' => 'primary',
-                                                                'review' => 'warning',
-                                                                'done' => 'success'
-                                                            ];
-                                                            $statusLabels = [
-                                                                'todo' => 'To Do',
-                                                                'in_progress' => 'In Progress',
-                                                                'review' => 'Review',
-                                                                'done' => 'Done'
-                                                            ];
-                                                        @endphp
-                                                        <span class="badge bg-{{ $statusColors[$task->status] ?? 'secondary' }}">
-                                                            {{ $statusLabels[$task->status] ?? $task->status }}
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        @php
-                                                            $priorityColors = [
-                                                                'low' => 'success',
-                                                                'medium' => 'warning',
-                                                                'high' => 'danger',
-                                                                'urgent' => 'dark'
-                                                            ];
-                                                            $priorityLabels = [
-                                                                'low' => 'Rendah',
-                                                                'medium' => 'Sedang',
-                                                                'high' => 'Tinggi',
-                                                                'urgent' => 'Urgent'
-                                                            ];
-                                                        @endphp
-                                                        <span class="badge bg-{{ $priorityColors[$task->priority] ?? 'secondary' }}">
-                                                            {{ ucfirst($task->priority) }}
-                                                        </span>
-                                                    </td>
-                                                    <td>{{ $task->due_date ? $task->due_date->format('d M Y') : 'N/A' }}</td>
-                                                    <td>
-                                                        @can('update', $task)
-                                                            <a href="{{ route('projects.tasks.edit', [$project, $task]) }}" class="btn btn-sm btn-warning">
-                                                                <i class="fas fa-edit"></i>
-                                                            </a>
-                                                        @endcan
-                                                        @can('delete', $task)
-                                                            <form action="{{ route('projects.tasks.destroy', [$project, $task]) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus tugas ini?')">
-                                                                @csrf
-                                                                @method('DELETE')
-                                                                <button type="submit" class="btn btn-sm btn-danger">
-                                                                    <i class="fas fa-trash"></i>
-                                                                </button>
-                                                            </form>
-                                                        @endcan
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                            @else
-                                <div class="text-center py-4">
-                                    <i class="fas fa-tasks fa-3x text-muted mb-3"></i>
-                                    <h6 class="text-muted">Belum ada tugas</h6>
-                                    <p class="text-muted">Mulai dengan menambahkan tugas pertama untuk project ini.</p>
-                                    @can('create', [App\Models\Task::class, $project])
-                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTaskModal">
-                                            <i class="fas fa-plus me-2"></i>Tambah Task Pertama
-                                        </button>
-                                    @endcan
-                                </div>
-                            @endif
-                        </div>
+                        @if($project->description)
+                            <div class="mt-3">
+                                <label class="form-label fw-bold">Deskripsi</label>
+                                <p class="mb-0">{{ $project->description }}</p>
+                            </div>
+                        @endif
                     </div>
                 </div>
-
+                
                 <!-- Sidebar -->
-                <div class="col-lg-4">
+                <div class="col-lg-4 mb-4 pe-0">
                     <!-- Progress Card -->
                     <div class="card mb-4">
                         <div class="card-header">
@@ -346,6 +219,137 @@
                                 <div class="text-center py-3">
                                     <i class="fas fa-users fa-2x text-muted mb-2"></i>
                                     <p class="text-muted mb-0">Belum ada anggota tim</p>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasks Section -->
+                <div class="col-lg-12 p-0">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Daftar Tugas</h5>
+                            @can('create', [App\Models\Task::class, $project])
+                                <a href="{{ route('projects.tasks.create', $project) }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-plus me-1"></i>Tambah Tugas
+                                </a>
+                            @endcan
+                        </div>
+                        <div class="card-body">
+                            @if($project->tasks->count() > 0)
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Tugas</th>
+                                                <th>Assigned To</th>
+                                                <th>Dev Note</th>
+                                                <th>Status</th>
+                                                <th>Prioritas</th>
+                                                <th>Due Date</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($tasks as $task)
+                                                <tr>
+                                                    <td>
+                                                        <div>
+                                                            <strong>{{ $task->title }}</strong>
+                                                            @if($task->description)
+                                                                <br><small class="text-muted">{{ Str::limit($task->description, 50) }}</small>
+                                                            @endif
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        @if($task->assignedUser)
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="avatar-sm bg-primary rounded-circle d-flex align-items-center justify-content-center me-2">
+                                                                    <i class="fas fa-user text-white"></i>
+                                                                </div>
+                                                                <div>
+                                                                    <div class="fw-medium">{{ $task->assignedUser->name }}</div>
+                                                                    <small class="text-muted">{{ $task->assignedUser->role->name ?? 'N/A' }}</small>
+                                                                </div>
+                                                            </div>
+                                                        @else
+                                                            <span class="text-muted">Belum ditugaskan</span>
+                                                        @endif
+                                                    </td>
+                                                    <td>
+                                                        <small class="text-muted">{{ $task->dev_note }}</small>
+                                                    </td>
+                                                    <td>
+                                                        @php
+                                                            $statusColors = [
+                                                                'todo' => 'secondary',
+                                                                'in_progress' => 'primary',
+                                                                'review' => 'warning',
+                                                                'done' => 'success'
+                                                            ];
+                                                            $statusLabels = [
+                                                                'todo' => 'To Do',
+                                                                'in_progress' => 'In Progress',
+                                                                'review' => 'Review',
+                                                                'done' => 'Done'
+                                                            ];
+                                                        @endphp
+                                                        <span class="badge bg-{{ $statusColors[$task->status] ?? 'secondary' }}">
+                                                            {{ $statusLabels[$task->status] ?? $task->status }}
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        @php
+                                                            $priorityColors = [
+                                                                'low' => 'success',
+                                                                'medium' => 'warning',
+                                                                'high' => 'danger',
+                                                                'urgent' => 'dark'
+                                                            ];
+                                                            $priorityLabels = [
+                                                                'low' => 'Rendah',
+                                                                'medium' => 'Sedang',
+                                                                'high' => 'Tinggi',
+                                                                'urgent' => 'Urgent'
+                                                            ];
+                                                        @endphp
+                                                        <span class="badge bg-{{ $priorityColors[$task->priority] ?? 'secondary' }}">
+                                                            {{ ucfirst($task->priority) }}
+                                                        </span>
+                                                    </td>
+                                                    <td>{{ $task->due_date ? $task->due_date->format('d M Y') : 'N/A' }}</td>
+                                                    <td>
+                                                        @can('update', $task)
+                                                            <a href="{{ route('projects.tasks.edit', [$project, $task]) }}" class="btn btn-sm btn-warning">
+                                                                <i class="fas fa-edit"></i>
+                                                            </a>
+                                                        @endcan
+                                                        @can('delete', $task)
+                                                            <form action="{{ route('projects.tasks.destroy', [$project, $task]) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus tugas ini?')">
+                                                                @csrf
+                                                                @method('DELETE')
+                                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                                    <i class="fas fa-trash"></i>
+                                                                </button>
+                                                            </form>
+                                                        @endcan
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @else
+                                <div class="text-center py-4">
+                                    <i class="fas fa-tasks fa-3x text-muted mb-3"></i>
+                                    <h6 class="text-muted">Belum ada tugas</h6>
+                                    <p class="text-muted">Mulai dengan menambahkan tugas pertama untuk project ini.</p>
+                                    @can('create', [App\Models\Task::class, $project])
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTaskModal">
+                                            <i class="fas fa-plus me-2"></i>Tambah Task Pertama
+                                        </button>
+                                    @endcan
                                 </div>
                             @endif
                         </div>
