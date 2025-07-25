@@ -59,13 +59,13 @@ class UserController extends Controller
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'role_id' => 'required|exists:roles,id',
-            'phone' => 'nullable|string|max:20',
+            'phone_number' => 'nullable|string|max:20',
             'address' => 'nullable|string',
-            'is_active' => 'boolean',
+            // 'is_active' => 'boolean',
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
-        $validated['is_active'] = $request->has('is_active');
+        // $validated['is_active'] = $request->has('is_active');
 
         $user = User::create($validated);
 
@@ -105,12 +105,12 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'role_id' => 'required|exists:roles,id',
-            'phone' => 'nullable|string|max:20',
+            'phone_number' => 'nullable|string|max:20',
             'address' => 'nullable|string',
-            'is_active' => 'boolean',
+            // 'is_active' => 'boolean',
         ]);
 
-        $validated['is_active'] = $request->has('is_active');
+        // $validated['is_active'] = $request->has('is_active');
 
         $user->update($validated);
 

@@ -59,15 +59,23 @@
                                 </div>
                             </div>
                             
-                            {{-- <div class="col-md-6">
+                            <div class="col-md-6">
                                 <div class="mb-3">
-                                    <label for="phone" class="form-label">Nomor Telepon</label>
-                                    <input type="text" class="form-control @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone', $user->phone) }}">
-                                    @error('phone')
+                                    <label for="phone_number" class="form-label">Nomor Telepon</label>
+                                    <input type="text" class="form-control @error('phone_number') is-invalid @enderror" id="phone_number" name="phone_number" value="{{ old('phone_number', $user->phone_number) }}">
+                                    @error('phone_number')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
-                            </div> --}}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Alamat</label>
+                                <textarea class="form-control @error('address') is-invalid @enderror" id="address" name="address" rows="3">{{ old('address', $user->address) }}</textarea>
+                                @error('address')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
 
                             {{-- <div class="col-md-6 d-flex">
                                 <div class="my-auto ms-3 form-check">
@@ -76,14 +84,6 @@
                                 </div>
                             </div> --}}
                         </div>
-                        
-                        {{-- <div class="mb-3">
-                            <label for="address" class="form-label">Alamat</label>
-                            <textarea class="form-control @error('address') is-invalid @enderror" id="address" name="address" rows="3">{{ old('address', $user->address) }}</textarea>
-                            @error('address')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div> --}}
                         
                         
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">

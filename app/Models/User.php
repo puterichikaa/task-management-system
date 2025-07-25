@@ -26,8 +26,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role_id',
-        'primary_role_id', // Tambahan untuk menyimpan role utama
-        // Hapus 'team_id' karena sudah tidak digunakan
+        'phone_number',
+        'address',
     ];
 
     /**

@@ -78,32 +78,34 @@ class PermissionsAndMenusSeeder extends Seeder
             'name' => 'reports',
             'display_name' => 'Laporan',
             'icon' => 'fas fa-chart-bar',
+            'route' => 'reports.projects',
+            'url' => '/reports/projects',
             'parent_id' => null,
             'sort_order' => 5,
             'is_active' => true,
         ]);
 
-        Menu::create([
-            'name' => 'reports.projects',
-            'display_name' => 'Laporan Project',
-            'icon' => 'fas fa-project-diagram',
-            'route' => 'reports.projects',
-            'url' => '/reports/projects',
-            'parent_id' => $reportsMenu->id,
-            'sort_order' => 1,
-            'is_active' => true,
-        ]);
+        // Menu::create([
+        //     'name' => 'reports.projects',
+        //     'display_name' => 'Laporan Project',
+        //     'icon' => 'fas fa-project-diagram',
+        //     'route' => 'reports.projects',
+        //     'url' => '/reports/projects',
+        //     'parent_id' => $reportsMenu->id,
+        //     'sort_order' => 1,
+        //     'is_active' => true,
+        // ]);
 
-        Menu::create([
-            'name' => 'reports.tasks',
-            'display_name' => 'Laporan Tugas',
-            'icon' => 'fas fa-tasks',
-            'route' => 'reports.tasks',
-            'url' => '/reports/tasks',
-            'parent_id' => $reportsMenu->id,
-            'sort_order' => 2,
-            'is_active' => false,
-        ]);
+        // Menu::create([
+        //     'name' => 'reports.tasks',
+        //     'display_name' => 'Laporan Tugas',
+        //     'icon' => 'fas fa-tasks',
+        //     'route' => 'reports.tasks',
+        //     'url' => '/reports/tasks',
+        //     'parent_id' => $reportsMenu->id,
+        //     'sort_order' => 2,
+        //     'is_active' => false,
+        // ]);
 
         // Assign permissions and menus to roles
         $projectManager = Role::where('name', 'Project Manager')->first();

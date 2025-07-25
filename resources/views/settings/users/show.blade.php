@@ -29,14 +29,14 @@
                                 {{ strtoupper(substr($user->name, 0, 1)) }}
                             </div>
                             <h4>{{ $user->name }}</h4>
-                            <p class="text-muted">
+                            {{-- <p class="text-muted">
                                 <span class="badge bg-info">{{ $user->role->display_name }}</span>
                                 @if($user->is_active)
                                     <span class="badge bg-success">Aktif</span>
                                 @else
                                     <span class="badge bg-danger">Nonaktif</span>
                                 @endif
-                            </p>
+                            </p> --}}
                         </div>
                         
                         <div class="col-md-8">
@@ -49,7 +49,7 @@
                                         </tr>
                                         <tr>
                                             <th>Nomor Telepon</th>
-                                            <td>{{ $user->phone ?? '-' }}</td>
+                                            <td>{{ $user->phone_number ?? '-' }}</td>
                                         </tr>
                                         <tr>
                                             <th>Alamat</th>

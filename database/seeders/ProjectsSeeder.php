@@ -34,6 +34,8 @@ class ProjectsSeeder extends Seeder
                 'name' => 'John Project Manager',
                 'password' => Hash::make('password'),
                 'role_id' => $projectManagerRole->id,
+                'address' => 'Jl. Sudirman No. 123, Jakarta Pusat, DKI Jakarta 10220',
+                'phone_number' => '+62812-3456-7890',
             ]
         );
 
@@ -44,6 +46,8 @@ class ProjectsSeeder extends Seeder
                 'name' => 'Sarah Operational Manager',
                 'password' => Hash::make('password'),
                 'role_id' => $operationalManagerRole->id,
+                'address' => 'Jl. Gatot Subroto No. 456, Jakarta Selatan, DKI Jakarta 12930',
+                'phone_number' => '+62813-4567-8901',
             ]
         );
 
@@ -56,6 +60,8 @@ class ProjectsSeeder extends Seeder
                     'name' => 'Ahmad Backend Developer',
                     'password' => Hash::make('password'),
                     'role_id' => $backendRole->id,
+                    'address' => 'Jl. Kebon Jeruk No. 789, Jakarta Barat, DKI Jakarta 11530',
+                    'phone_number' => '+62814-5678-9012',
                 ]
             );
 
@@ -65,6 +71,8 @@ class ProjectsSeeder extends Seeder
                     'name' => 'Budi Senior Backend',
                     'password' => Hash::make('password'),
                     'role_id' => $backendRole->id,
+                    'address' => 'Jl. Cempaka Putih No. 321, Jakarta Pusat, DKI Jakarta 10510',
+                    'phone_number' => '+62815-6789-0123',
                 ]
             );
         }
@@ -78,6 +86,8 @@ class ProjectsSeeder extends Seeder
                     'name' => 'Citra Frontend Developer',
                     'password' => Hash::make('password'),
                     'role_id' => $frontendRole->id,
+                    'address' => 'Jl. Kelapa Gading No. 654, Jakarta Utara, DKI Jakarta 14240',
+                    'phone_number' => '+62816-7890-1234',
                 ]
             );
 
@@ -87,6 +97,8 @@ class ProjectsSeeder extends Seeder
                     'name' => 'Dani React Developer',
                     'password' => Hash::make('password'),
                     'role_id' => $frontendRole->id,
+                    'address' => 'Jl. Pondok Indah No. 987, Jakarta Selatan, DKI Jakarta 12310',
+                    'phone_number' => '+62817-8901-2345',
                 ]
             );
         }
@@ -100,6 +112,8 @@ class ProjectsSeeder extends Seeder
                     'name' => 'Eka UI Designer',
                     'password' => Hash::make('password'),
                     'role_id' => $uiuxRole->id,
+                    'address' => 'Jl. Menteng No. 147, Jakarta Pusat, DKI Jakarta 10310',
+                    'phone_number' => '+62818-9012-3456',
                 ]
             );
 
@@ -109,6 +123,8 @@ class ProjectsSeeder extends Seeder
                     'name' => 'Fani UX Researcher',
                     'password' => Hash::make('password'),
                     'role_id' => $uiuxRole->id,
+                    'address' => 'Jl. Kemang No. 258, Jakarta Selatan, DKI Jakarta 12560',
+                    'phone_number' => '+62819-0123-4567',
                 ]
             );
         }
