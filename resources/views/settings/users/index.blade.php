@@ -7,11 +7,7 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h3 class="card-title mb-0">
-                        <i class="fas fa-users mr-2"></i>
-                        Manajemen User
-                    </h3>
+                <div class="card-header d-flex justify-content-end align-items-center">
                     @can('create', App\Models\User::class)
                         <a href="{{ route('settings.users.create') }}" class="btn btn-primary">
                             <i class="fas fa-plus mr-1"></i>
@@ -60,7 +56,6 @@
                                     <th>Nama</th>
                                     <th>Email</th>
                                     <th>Role</th>
-                                    <th>Status</th>
                                     <th>Bergabung</th>
                                     <th width="200">Aksi</th>
                                 </tr>
@@ -84,13 +79,6 @@
                                         <td>{{ $user->email }}</td>
                                         <td>
                                             <span class="badge bg-info">{{ $user->role->name }}</span>
-                                        </td>
-                                        <td>
-                                            @if($user->is_active)
-                                                <span class="badge bg-success">Aktif</span>
-                                            @else
-                                                <span class="badge bg-danger">Nonaktif</span>
-                                            @endif
                                         </td>
                                         <td>{{ $user->created_at->format('d M Y') }}</td>
                                         <td>

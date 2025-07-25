@@ -7,11 +7,7 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h3 class="card-title mb-0">
-                        <i class="fas fa-user-plus mr-2"></i>
-                        Tambah User Baru
-                    </h3>
+                <div class="card-header d-flex justify-content-end align-items-center">
                     <a href="{{ route('settings.users.index') }}" class="btn btn-secondary">
                         <i class="fas fa-arrow-left mr-1"></i>
                         Kembali

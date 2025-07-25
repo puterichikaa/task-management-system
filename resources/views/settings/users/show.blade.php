@@ -7,11 +7,7 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h3 class="card-title mb-0">
-                        <i class="fas fa-user mr-2"></i>
-                        Detail User
-                    </h3>
+                <div class="card-header d-flex justify-content-end align-items-center">
                     <div>
                         @can('update', $user)
                             <a href="{{ route('settings.users.edit', $user) }}" class="btn btn-warning">
