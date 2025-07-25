@@ -94,6 +94,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Check if user is in a team
+     */
+    public function isManager(): bool
+    {
+        return $this->role && $this->role->isManager();
+    }
+
+    /**
      * Get team name if user is in a team
      */
     public function getTeamName(): ?string

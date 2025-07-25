@@ -77,4 +77,9 @@ class Role extends Model
     {
         return $this->role_type === 'team';
     }
+
+    public function isManager(): bool
+    {
+        return $this->role_type === 'manager';
+    }
 }

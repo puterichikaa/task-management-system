@@ -53,7 +53,7 @@
                                         <option value="">Pilih Role</option>
                                         @foreach($roles as $role)
                                             <option value="{{ $role->id }}" {{ old('role_id', $user->role_id) == $role->id ? 'selected' : '' }}>
-                                                {{ $role->display_name }}
+                                                {{ $role->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -63,7 +63,7 @@
                                 </div>
                             </div>
                             
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <div class="mb-3">
                                     <label for="phone" class="form-label">Nomor Telepon</label>
                                     <input type="text" class="form-control @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone', $user->phone) }}">
@@ -71,21 +71,24 @@
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
-                            </div>
+                            </div> --}}
+
+                            {{-- <div class="col-md-6 d-flex">
+                                <div class="my-auto ms-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="is_active" name="is_active" value="1" {{ old('is_active', $user->is_active) ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="is_active">User Aktif</label>
+                                </div>
+                            </div> --}}
                         </div>
                         
-                        <div class="mb-3">
+                        {{-- <div class="mb-3">
                             <label for="address" class="form-label">Alamat</label>
                             <textarea class="form-control @error('address') is-invalid @enderror" id="address" name="address" rows="3">{{ old('address', $user->address) }}</textarea>
                             @error('address')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
-                        </div>
+                        </div> --}}
                         
-                        <div class="mb-3 form-check">
-                            <input type="checkbox" class="form-check-input" id="is_active" name="is_active" value="1" {{ old('is_active', $user->is_active) ? 'checked' : '' }}>
-                            <label class="form-check-label" for="is_active">User Aktif</label>
-                        </div>
                         
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                             <button type="reset" class="btn btn-outline-secondary me-md-2">

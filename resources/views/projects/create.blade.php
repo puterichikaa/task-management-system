@@ -103,7 +103,7 @@
                                             name="status" 
                                             required>
                                         <option value="planning" {{ old('status') == 'planning' ? 'selected' : '' }}>Planning</option>
-                                        <option value="active" {{ old('status') == 'active' ? 'selected' : '' }}>Active</option>
+                                        <option value="in_progress" {{ old('status') == 'in_progress' ? 'selected' : '' }}>In Progress</option>
                                         <option value="on_hold" {{ old('status') == 'on_hold' ? 'selected' : '' }}>On Hold</option>
                                         <option value="completed" {{ old('status') == 'completed' ? 'selected' : '' }}>Completed</option>
                                         <option value="cancelled" {{ old('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>

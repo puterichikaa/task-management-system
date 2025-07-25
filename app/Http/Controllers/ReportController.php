@@ -236,9 +236,9 @@ class ReportController extends Controller
     }
 
     /**
-     * Menghasilkan PDF laporan project dengan tugas per user
+     * Menghasilkan PDF laporan project terpilih dengan tugas per user
      */
-    public function generateProjectWithTasksPdf(Request $request)
+    public function generateSelectedProjectsPdf(Request $request)
     {
         $user = Auth::user();
 
@@ -247,14 +247,26 @@ class ReportController extends Controller
             abort(403, 'Akses ditolak. Halaman ini hanya untuk manager.');
         }
 
-        // Query berdasarkan role dan filter
+        // Validasi input
+        $request->validate([
+            'project_ids' => 'required|array|min:1',
+            'project_ids.*' => 'exists:projects,id'
+        ], [
+            'project_ids.required' => 'Silakan pilih minimal satu project untuk diekspor.',
+            'project_ids.min' => 'Silakan pilih minimal satu project untuk diekspor.',
+            'project_ids.*.exists' => 'Project yang dipilih tidak valid.'
+        ]);
+
+        $projectIds = $request->project_ids;
+
+        // Query berdasarkan role dan project yang dipilih
         $query = Project::with([
             'creator',
             'projectManager',
             'assignedUsers',
             'tasks.assignedUser',
             'tasks.assignedByUser'
-        ]);
+        ])->whereIn('id', $projectIds);
 
         if ($user->role->name === 'Project Manager') {
             // Project Manager hanya bisa melihat project yang dia kelola atau buat
@@ -264,17 +276,12 @@ class ReportController extends Controller
             });
         }
 
-        // Filter berdasarkan status jika ada
-        if ($request->has('status') && $request->status) {
-            $query->where('status', $request->status);
-        }
-
-        // Filter berdasarkan prioritas jika ada
-        if ($request->has('priority') && $request->priority) {
-            $query->where('priority', $request->priority);
-        }
-
         $projects = $query->latest()->get();
+
+        // Cek apakah ada project yang tidak bisa diakses
+        if ($projects->count() !== count($projectIds)) {
+            return redirect()->back()->with('error', 'Beberapa project yang dipilih tidak dapat diakses.');
+        }
 
         // Hitung statistik untuk setiap project dan kelompokkan tugas per user
         foreach ($projects as $project) {
@@ -302,6 +309,9 @@ class ReportController extends Controller
 
         // Gunakan library PDF
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($html);
-        return $pdf->download('laporan-project-dengan-tugas-' . now()->format('Y-m-d') . '.pdf');
+        
+        $filename = 'laporan-project-terpilih-' . count($projectIds) . '-projects-' . now()->format('Y-m-d') . '.pdf';
+        
+        return $pdf->download($filename);
     }
 }

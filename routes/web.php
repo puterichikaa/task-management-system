@@ -87,5 +87,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/tasks/pdf', [ReportController::class, 'generateTaskPdf'])->name('tasks.pdf')->middleware('role_type:manager');
 
         Route::get('/reports/projects/export-with-tasks', [ReportController::class, 'generateProjectWithTasksPdf'])->name('projects.export-with-tasks');
+
+        Route::post('/projects/export-selected', [ReportController::class, 'generateSelectedProjectsPdf'])->name('projects.export-selected')->middleware('role_type:manager');
     });
 });

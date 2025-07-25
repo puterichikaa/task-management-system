@@ -167,11 +167,13 @@
                             </div>
                         @endif
                         
-                        <div class="col-md-3 mb-2">
-                            <a href="#" class="btn btn-outline-secondary w-100">
-                                <i class="fas fa-chart-bar me-2"></i>Laporan
-                            </a>
-                        </div>
+                        @if($user->isManager())
+                            <div class="col-md-3 mb-2">
+                                <a href="{{ route('reports.projects') }}" class="btn btn-outline-secondary w-100">
+                                    <i class="fas fa-chart-bar me-2"></i>Laporan
+                                </a>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
