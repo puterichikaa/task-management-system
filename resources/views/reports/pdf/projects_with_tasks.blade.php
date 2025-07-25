@@ -42,6 +42,12 @@
             <strong>Prioritas:</strong> <span class="priority-{{ $project->priority }}">{{ ucfirst($project->priority) }}</span>
         </p>
         <p>
+            <strong>Budget:</strong> Rp {{ number_format($project->budget, 0, ',', '.') }}
+        </p>
+        <p>
+            <strong>Deskripsi Project:</strong> {{ $project->description ?? 'Tidak ada' }}
+        </p>
+        <p>
             <strong>Tanggal Mulai:</strong> {{ $project->start_date->format('d M Y') }} | 
             <strong>Tanggal Selesai:</strong> {{ $project->end_date->format('d M Y') }} | 
             <strong>Progress:</strong> {{ $project->stats['completion_percentage'] }}%
