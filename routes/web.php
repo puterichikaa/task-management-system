@@ -8,6 +8,7 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\MeetingController;
 
 // Redirect root ke login
 Route::get('/', function () {
@@ -89,5 +90,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/reports/projects/export-with-tasks', [ReportController::class, 'generateProjectWithTasksPdf'])->name('projects.export-with-tasks');
 
         Route::post('/projects/export-selected', [ReportController::class, 'generateSelectedProjectsPdf'])->name('projects.export-selected')->middleware('role_type:manager');
+    });
+
+    Route::middleware(['auth', 'permission:view_meetings'])->group(function () {
+        Route::resource('meetings', MeetingController::class);
+
+        Route::get('/projects/{project}/tasks-for-meeting', [MeetingController::class, 'getProjectTasks'])
+            ->name('meetings.project-tasks');
     });
 });

@@ -45,6 +45,15 @@ class PermissionsAndMenusSeeder extends Seeder
             ['name' => 'manage_settings', 'display_name' => 'Kelola Pengaturan', 'group' => 'settings'],
         ];
 
+        // Tambahkan permissions untuk meetings di array $permissions
+        $permissions = [
+            // Meeting Management
+            ['name' => 'view_meetings', 'display_name' => 'Lihat Rapat', 'group' => 'meetings'],
+            ['name' => 'create_meetings', 'display_name' => 'Buat Rapat', 'group' => 'meetings'],
+            ['name' => 'edit_meetings', 'display_name' => 'Edit Rapat', 'group' => 'meetings'],
+            ['name' => 'delete_meetings', 'display_name' => 'Hapus Rapat', 'group' => 'meetings'],
+        ];
+
         foreach ($permissions as $permission) {
             Permission::create($permission);
         }
@@ -126,6 +135,10 @@ class PermissionsAndMenusSeeder extends Seeder
                 'delete_tasks',
                 'assign_tasks',
                 'view_reports',
+                'view_meetings',
+                'create_meetings',
+                'edit_meetings',
+                'delete_meetings',
             ])->get();
 
             $projectManager->permissions()->attach($pmPermissions);
@@ -139,6 +152,11 @@ class PermissionsAndMenusSeeder extends Seeder
                 'reports',
                 'reports.projects',
                 'reports.tasks',
+                'meetings',
+                'meetings.index',
+                'meetings.create',
+                'meetings.edit',
+                'meetings.delete',
             ])->get();
 
             $projectManager->menus()->attach($pmMenus);
@@ -278,3 +296,52 @@ $permissionsMenu = Menu::where('name', 'permissions')->first();
 $usersMenu->update(['parent_id' => $settingsMenu->id]);
 $rolesMenu->update(['parent_id' => $settingsMenu->id]);
 $permissionsMenu->update(['parent_id' => $settingsMenu->id]);
+
+// Tambahkan menu meetings setelah project menu
+$meetingsMenu = Menu::create([
+    'name' => 'meetings',
+    'display_name' => 'Management Rapat',
+    'icon' => 'fas fa-calendar-alt',
+    'sort_order' => 3,
+]);
+
+Menu::create([
+    'name' => 'meetings.index',
+    'display_name' => 'Daftar Rapat',
+    'route' => 'meetings.index',
+    'url' => '/meetings',
+    'parent_id' => $meetingsMenu->id,
+    'sort_order' => 1,
+]);
+
+Menu::create([
+    'name' => 'meetings.create',
+    'display_name' => 'Buat Rapat',
+    'route' => 'meetings.create',
+    'url' => '/meetings/create',
+    'parent_id' => $meetingsMenu->id,
+    'sort_order' => 2,
+]);
+
+// Update permissions untuk Project Manager
+// if ($projectManager) {
+//     $pmPermissions = Permission::whereIn('name', [])->get();
+
+//     $projectManager->permissions()->attach($pmPermissions);
+
+//     // Update menus untuk Project Manager
+//     $pmMenus = Menu::whereIn('name', [
+//         'dashboard',
+//         'projects',
+//         'projects.index',
+//         'projects.create',
+//         'reports',
+//         'reports.projects',
+//         'reports.tasks',
+//         'meetings',
+//         'meetings.index',
+//         'meetings.create',
+//     ])->get();
+
+//     $projectManager->menus()->attach($pmMenus);
+// }
