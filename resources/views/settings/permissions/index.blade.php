@@ -87,14 +87,14 @@
                                                     </a>
                                                 @endcan
                                                 
-                                                {{-- @can('update', $permission)
+                                                @can('update', $permission)
                                                     @if(!$permission->is_system)
                                                         <a href="{{ route('settings.permissions.edit', $permission) }}" 
                                                            class="btn btn-sm btn-outline-warning" title="Edit">
                                                             <i class="fas fa-edit"></i>
                                                         </a>
                                                     @endif
-                                                @endcan --}}
+                                                @endcan
                                                 
                                                 {{-- @can('delete', $permission)
                                                     @if(!$permission->is_system)

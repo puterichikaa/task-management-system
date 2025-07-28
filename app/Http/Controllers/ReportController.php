@@ -9,13 +9,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
+use Carbon\Carbon;
 
 class ReportController extends Controller
 {
     /**
      * Menampilkan halaman laporan project
      */
-    public function projectReport()
+    public function projectReport(Request $request)
     {
         $user = Auth::user();
 
@@ -36,11 +37,42 @@ class ReportController extends Controller
         }
         // Manager Operasional bisa melihat semua project
 
+        // Filter berdasarkan due date task jika ada
+        if ($request->has('start_date') && $request->start_date) {
+            $query->whereHas('tasks', function ($q) use ($request) {
+                $q->where('due_date', '>=', Carbon::parse($request->start_date));
+            });
+        }
+
+        if ($request->has('end_date') && $request->end_date) {
+            $query->whereHas('tasks', function ($q) use ($request) {
+                $q->where('due_date', '<=', Carbon::parse($request->end_date));
+            });
+        }
+
         $projects = $query->latest()->get();
 
         // Hitung statistik untuk setiap project
         foreach ($projects as $project) {
             $tasks = $project->tasks;
+            
+            // Filter tasks berdasarkan due_date jika ada filter
+            if ($request->has('start_date') || $request->has('end_date')) {
+                $tasks = $tasks->filter(function ($task) use ($request) {
+                    $taskDueDate = $task->due_date;
+                    if (!$taskDueDate) return false;
+                    
+                    $include = true;
+                    if ($request->has('start_date') && $request->start_date) {
+                        $include = $include && $taskDueDate->gte(Carbon::parse($request->start_date));
+                    }
+                    if ($request->has('end_date') && $request->end_date) {
+                        $include = $include && $taskDueDate->lte(Carbon::parse($request->end_date));
+                    }
+                    return $include;
+                });
+            }
+            
             $project->stats = [
                 'total_tasks' => $tasks->count(),
                 'completed_tasks' => $tasks->where('status', 'done')->count(),
@@ -276,16 +308,46 @@ class ReportController extends Controller
             });
         }
 
+        // Filter berdasarkan due date task jika ada
+        if ($request->has('start_date') && $request->start_date) {
+            $query->whereHas('tasks', function ($q) use ($request) {
+                $q->where('due_date', '>=', Carbon::parse($request->start_date));
+            });
+        }
+
+        if ($request->has('end_date') && $request->end_date) {
+            $query->whereHas('tasks', function ($q) use ($request) {
+                $q->where('due_date', '<=', Carbon::parse($request->end_date));
+            });
+        }
+
         $projects = $query->latest()->get();
 
         // Cek apakah ada project yang tidak bisa diakses
         if ($projects->count() !== count($projectIds)) {
-            return redirect()->back()->with('error', 'Beberapa project yang dipilih tidak dapat diakses.');
+            return redirect()->back()->with('error', 'Beberapa project yang dipilih tidak dapat diakses atau tidak memiliki tugas sesuai dengan filter tanggal.');
         }
 
         // Hitung statistik untuk setiap project dan kelompokkan tugas per user
         foreach ($projects as $project) {
             $tasks = $project->tasks;
+            
+            // Filter tasks berdasarkan due_date jika ada filter
+            if ($request->has('start_date') || $request->has('end_date')) {
+                $tasks = $tasks->filter(function ($task) use ($request) {
+                    $taskDueDate = $task->due_date;
+                    if (!$taskDueDate) return false;
+                    
+                    $include = true;
+                    if ($request->has('start_date') && $request->start_date) {
+                        $include = $include && $taskDueDate->gte(Carbon::parse($request->start_date));
+                    }
+                    if ($request->has('end_date') && $request->end_date) {
+                        $include = $include && $taskDueDate->lte(Carbon::parse($request->end_date));
+                    }
+                    return $include;
+                });
+            }
 
             // Statistik project
             $project->stats = [
@@ -300,7 +362,7 @@ class ReportController extends Controller
                     : 0
             ];
 
-            // Kelompokkan tugas berdasarkan user yang ditugaskan
+            // Kelompokkan tugas berdasarkan user yang ditugaskan (hanya tugas yang sesuai filter)
             $project->tasksByUser = $tasks->groupBy('assigned_to');
         }
 
@@ -309,9 +371,95 @@ class ReportController extends Controller
 
         // Gunakan library PDF
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($html);
-        
+
         $filename = 'laporan-project-terpilih-' . count($projectIds) . '-projects-' . now()->format('Y-m-d') . '.pdf';
-        
+
         return $pdf->download($filename);
+    }
+    public function generateProjectWithTasksPdf(Request $request)
+    {
+        $user = Auth::user();
+
+        // Hanya manager yang bisa mengakses laporan
+        if (!$user->role || $user->role->role_type !== 'manager') {
+            abort(403, 'Akses ditolak. Halaman ini hanya untuk manager.');
+        }
+
+        // Query berdasarkan role dan filter
+        $query = Project::with([
+            'creator',
+            'projectManager',
+            'assignedUsers',
+            'tasks.assignedUser',
+            'tasks.assignedByUser'
+        ]);
+
+        if ($user->role->name === 'Project Manager') {
+            // Project Manager hanya bisa melihat project yang dia kelola atau buat
+            $query->where(function ($q) use ($user) {
+                $q->where('project_manager_id', $user->id)
+                    ->orWhere('created_by', $user->id);
+            });
+        }
+
+        // Filter berdasarkan due date task jika ada
+        if ($request->has('start_date') && $request->start_date) {
+            $query->whereHas('tasks', function ($q) use ($request) {
+                $q->where('due_date', '>=', Carbon::parse($request->start_date));
+            });
+        }
+
+        if ($request->has('end_date') && $request->end_date) {
+            $query->whereHas('tasks', function ($q) use ($request) {
+                $q->where('due_date', '<=', Carbon::parse($request->end_date));
+            });
+        }
+
+        $projects = $query->latest()->get();
+
+        // Hitung statistik untuk setiap project dan kelompokkan tugas per user
+        foreach ($projects as $project) {
+            $tasks = $project->tasks;
+            
+            // Filter tasks berdasarkan due_date jika ada filter
+            if ($request->has('start_date') || $request->has('end_date')) {
+                $tasks = $tasks->filter(function ($task) use ($request) {
+                    $taskDueDate = $task->due_date;
+                    if (!$taskDueDate) return false;
+                    
+                    $include = true;
+                    if ($request->has('start_date') && $request->start_date) {
+                        $include = $include && $taskDueDate->gte(Carbon::parse($request->start_date));
+                    }
+                    if ($request->has('end_date') && $request->end_date) {
+                        $include = $include && $taskDueDate->lte(Carbon::parse($request->end_date));
+                    }
+                    return $include;
+                });
+            }
+
+            // Statistik project
+            $project->stats = [
+                'total_tasks' => $tasks->count(),
+                'completed_tasks' => $tasks->where('status', 'done')->count(),
+                'pending_tasks' => $tasks->whereIn('status', ['todo'])->count(),
+                'overdue_tasks' => $tasks->filter(function ($task) {
+                    return $task->due_date && $task->due_date->isPast() && $task->status !== 'done';
+                })->count(),
+                'completion_percentage' => $tasks->count() > 0
+                    ? round(($tasks->where('status', 'done')->count() / $tasks->count()) * 100, 2)
+                    : 0
+            ];
+
+            // Kelompokkan tugas berdasarkan user yang ditugaskan (hanya tugas yang sesuai filter)
+            $project->tasksByUser = $tasks->groupBy('assigned_to');
+        }
+
+        // Buat view untuk PDF
+        $html = View::make('reports.pdf.projects_with_tasks', compact('projects', 'user'))->render();
+
+        // Gunakan library PDF
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($html);
+        return $pdf->download('laporan-project-dengan-tugas-' . now()->format('Y-m-d') . '.pdf');
     }
 }

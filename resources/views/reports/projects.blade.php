@@ -20,52 +20,39 @@
                     <button type="button" id="exportSelected" class="btn btn-lg btn-success me-2" disabled>
                         <i class="fas fa-file-export"></i> Ekspor Terpilih
                     </button>
-                    <a href="{{ route('reports.projects.export-with-tasks') }}" class="btn btn-lg btn-primary">
+                    <a href="#" id="exportAll" class="btn btn-lg btn-primary">
                         <i class="fas fa-file-pdf"></i> Ekspor Semua
                     </a>
                 </div>
             </div>
 
             <!-- Filter Section -->
-            {{-- <div class="card mb-4">
+            <div class="card mb-4">
                 <div class="card-header">
-                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filter Laporan</h5>
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filter Tenggat Waktu Project</h5>
                 </div>
                 <div class="card-body">
-                    <form action="{{ route('reports.projects.export-with-tasks') }}" method="GET" class="row g-3">
+                    <form id="filterForm" action="{{ route('reports.projects') }}" method="GET" class="row g-3">
                         <div class="col-md-4 mt-3 me-5 row">
-                            <label for="status" class="col-sm-4 col-form-label">Status</label>
+                            <label for="start_date" class="col-sm-4 col-form-label">Dari Tanggal</label>
                             <div class="col-sm-8">
-                                <select name="status" id="status" class="form-select">
-                                    <option value="">Semua Status</option>
-                                    <option value="planning" {{ request('status') == 'planning' ? 'selected' : '' }}>Planning</option>
-                                    <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
-                                    <option value="on_hold" {{ request('status') == 'on_hold' ? 'selected' : '' }}>On Hold</option>
-                                    <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>
-                                    <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
-                                </select>
+                                <input type="date" name="start_date" id="start_date" class="form-control" value="{{ request('start_date') }}">
                             </div>
                         </div>
-                        <div class="col-md-4 mt-3 row">
-                            <label for="priority" class="col-sm-4 col-form-label">Prioritas</label>
+                        <div class="col-md-5 mt-3 row">
+                            <label for="end_date" class="col-sm-4 col-form-label">Sampai Tanggal</label>
                             <div class="col-sm-8">
-                            <select name="priority" id="priority" class="form-select">
-                                <option value="">Semua Prioritas</option>
-                                <option value="low" {{ request('priority') == 'low' ? 'selected' : '' }}>Low</option>
-                                <option value="medium" {{ request('priority') == 'medium' ? 'selected' : '' }}>Medium</option>
-                                <option value="high" {{ request('priority') == 'high' ? 'selected' : '' }}>High</option>
-                                <option value="urgent" {{ request('priority') == 'urgent' ? 'selected' : '' }}>Urgent</option>
-                            </select>
+                                <input type="date" name="end_date" id="end_date" class="form-control" value="{{ request('end_date') }}">
                             </div>
                         </div>
                         <div class="col d-flex mt-3">
                             <button type="submit" class="btn btn-primary">Filter</button>
-                            <a href="{{ route('projects.index') }}" class="btn btn-secondary ms-2">Reset</a>
-                            <a href="{{ route('projects.create') }}" class="btn btn-success ms-auto">Buat Project</a>
+                            <a href="{{ route('reports.projects') }}" class="btn btn-secondary ms-2">Reset</a>
+                            {{-- <a href="{{ route('projects.create') }}" class="btn btn-success ms-auto">Buat Project</a> --}}
                         </div>
                     </form>
                 </div>
-            </div> --}}
+            </div>
 
             <!-- Projects Table -->
             <div class="card">
@@ -83,6 +70,10 @@
                 <div class="card-body">
                     <form id="exportForm" action="{{ route('reports.projects.export-selected') }}" method="POST">
                         @csrf
+                        <!-- Hidden inputs untuk filter tanggal -->
+                        <input type="hidden" name="start_date" id="hidden_start_date" value="{{ request('start_date') }}">
+                        <input type="hidden" name="end_date" id="hidden_end_date" value="{{ request('end_date') }}">
+                        
                         <div class="table-responsive">
                             <table class="table table-hover table-striped">
                                 <thead>
@@ -183,6 +174,35 @@
 @push('scripts')
 <script>
 $(document).ready(function() {
+    // Update export all URL with current filter parameters
+    function updateExportAllUrl() {
+        const startDate = $('#start_date').val();
+        const endDate = $('#end_date').val();
+        let url = '{{ route("reports.projects.export-with-tasks") }}';
+        
+        const params = new URLSearchParams();
+        if (startDate) params.append('start_date', startDate);
+        if (endDate) params.append('end_date', endDate);
+        
+        if (params.toString()) {
+            url += '?' + params.toString();
+        }
+        
+        $('#exportAll').attr('href', url);
+    }
+
+    // Update hidden inputs when filter changes
+    function updateHiddenInputs() {
+        $('#hidden_start_date').val($('#start_date').val());
+        $('#hidden_end_date').val($('#end_date').val());
+    }
+
+    // Update URLs when date inputs change
+    $('#start_date, #end_date').on('change', function() {
+        updateExportAllUrl();
+        updateHiddenInputs();
+    });
+
     // Master checkbox functionality
     $('#masterCheckbox').on('change', function() {
         const isChecked = $(this).is(':checked');
@@ -223,6 +243,7 @@ $(document).ready(function() {
         }
 
         if (confirm(`Anda akan mengekspor ${selectedProjects} project. Lanjutkan?`)) {
+            updateHiddenInputs();
             $('#exportForm').submit();
         }
     });
@@ -247,6 +268,8 @@ $(document).ready(function() {
 
     // Initial state
     updateExportButton();
+    updateExportAllUrl();
+    updateHiddenInputs();
 });
 </script>
 @endpush

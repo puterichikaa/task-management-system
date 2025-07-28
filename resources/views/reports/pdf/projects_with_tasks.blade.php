@@ -24,13 +24,13 @@
         .overdue { color: #dc3545; }
         .project-info { margin-bottom: 15px; padding: 10px; background-color: #f9f9f9; border: 1px solid #ddd; }
         .user-section { margin-bottom: 20px; padding-left: 15px; }
+        .logo { text-align: left; margin: 20px 0; }
+        .logo img { max-width: 120px; height: auto; }
     </style>
 </head>
 <body>
     <div class="header">
         <h1>Laporan Project dengan Tugas Per User</h1>
-        <p>Tanggal Cetak: {{ now()->format('d F Y H:i') }}</p>
-        <p>Dicetak oleh: {{ $user->name }}</p>
     </div>
     
     @forelse ($projects as $project)
@@ -61,10 +61,15 @@
     </div>
     
     @if(count($project->tasksByUser) > 0)
+        <!-- Logo TMB -->
+        <div class="logo">
+            <img src="{{ public_path('img/tmb_logo.png') }}" alt="TMB Logo">
+        </div>
+        
         @foreach($project->tasksByUser as $userId => $userTasks)
-            @php $user = $userTasks->first()->assignedUser; @endphp
+            @php $userTeam = $userTasks->first()->assignedUser; @endphp
             <div class="user-section">
-                <h3>{{ $user->name ?? 'User ID: '.$userId }}</h3>
+                <h3>{{ $userTeam->name ?? 'User ID: '.$userId }}</h3>
                 
                 <table>
                     <thead>
@@ -87,10 +92,10 @@
                                 {{ ucfirst($task->priority) }}
                             </td>
                             <td class="{{ $task->due_date && $task->due_date->isPast() && $task->status !== 'done' ? 'overdue' : '' }}">
-                                {{ $task->due_date ? $task->due_date->format('d M Y') : '-' }}
+                                {{ $task->due_date ? $task->due_date->setTimezone('Asia/Jakarta')->format('d M Y') : '-' }}
                             </td>
                             <td>
-                                {{ $task->completed_at ? $task->completed_at->format('d M Y H:i') : '-' }}
+                                {{ $task->completed_at ? $task->completed_at->setTimezone('Asia/Jakarta')->format('d M Y H:i') : '-' }}
                             </td>
                         </tr>
                         @endforeach
@@ -106,6 +111,11 @@
     @empty
     <p class="text-center">Tidak ada project yang ditemukan</p>
     @endforelse
+
+    <div class="header">
+        <p>Tanggal Cetak: {{ now()->setTimezone('Asia/Jakarta')->format('d F Y H:i') }} WIB</p>
+        <p>Dicetak oleh: {{ $user->name }}</p>
+    </div>
     
     <div class="footer">
         <p>Task Management System &copy; {{ date('Y') }}</p>
