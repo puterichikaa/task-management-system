@@ -43,11 +43,6 @@ class PermissionsAndMenusSeeder extends Seeder
 
             // Settings
             ['name' => 'manage_settings', 'display_name' => 'Kelola Pengaturan', 'group' => 'settings'],
-        ];
-
-        // Tambahkan permissions untuk meetings di array $permissions
-        $permissions = [
-            // Meeting Management
             ['name' => 'view_meetings', 'display_name' => 'Lihat Rapat', 'group' => 'meetings'],
             ['name' => 'create_meetings', 'display_name' => 'Buat Rapat', 'group' => 'meetings'],
             ['name' => 'edit_meetings', 'display_name' => 'Edit Rapat', 'group' => 'meetings'],
