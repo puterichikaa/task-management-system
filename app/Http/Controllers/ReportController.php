@@ -204,7 +204,35 @@ class ReportController extends Controller
         }
 
         // Buat view untuk PDF
-        $html = View::make('reports.pdf.projects', compact('projects', 'user'))->render();
+        $firstTaskDate = null;
+        $lastTaskDate = null;
+
+        if (!$request->start_date || !$request->end_date) {
+        // Ambil semua task dari seluruh project
+        $allTasks = $projects->flatMap->tasks;
+
+        if ($allTasks->count() > 0) {
+            $firstTaskDate = $allTasks->min('created_at')->format('d M Y');
+            $lastTaskDate = $allTasks->max('created_at')->format('d M Y');
+            }
+        }
+
+        $filter_period = [
+        'start' => $request->start_date
+            ? Carbon::parse($request->start_date)->format('d M Y')
+            : $firstTaskDate,
+        'end' => $request->end_date
+            ? Carbon::parse($request->end_date)->format('d M Y')
+            : $lastTaskDate,
+    ];
+
+        //$filter_period = [
+        //'start' => $request->start_date ? Carbon::parse($request->start_date)->format('d M Y') : null,
+        //'end' => $request->end_date ? Carbon::parse($request->end_date)->format('d M Y') : null,
+        //];
+
+        $html = View::make('reports.pdf.projects_with_tasks', compact('projects', 'user', 'filter_period'))->render();
+
 
         // Gunakan library PDF (misalnya Dompdf)
         // Catatan: Anda perlu menginstal package dompdf terlebih dahulu
@@ -367,7 +395,13 @@ class ReportController extends Controller
         }
 
         // Buat view untuk PDF
-        $html = View::make('reports.pdf.projects_with_tasks', compact('projects', 'user'))->render();
+        $filter_period = [
+        'start' => $request->start_date ? Carbon::parse($request->start_date)->format('d M Y') : null,
+        'end' => $request->end_date ? Carbon::parse($request->end_date)->format('d M Y') : null,
+        ];
+
+        $html = View::make('reports.pdf.projects_with_tasks', compact('projects', 'user', 'filter_period'))->render();
+
 
         // Gunakan library PDF
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($html);
@@ -456,7 +490,13 @@ class ReportController extends Controller
         }
 
         // Buat view untuk PDF
-        $html = View::make('reports.pdf.projects_with_tasks', compact('projects', 'user'))->render();
+        $filter_period = [
+        'start' => $request->start_date ? Carbon::parse($request->start_date)->format('d M Y') : null,
+        'end' => $request->end_date ? Carbon::parse($request->end_date)->format('d M Y') : null,
+        ];
+
+        $html = View::make('reports.pdf.projects_with_tasks', compact('projects', 'user', 'filter_period'))->render();
+
 
         // Gunakan library PDF
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadHTML($html);

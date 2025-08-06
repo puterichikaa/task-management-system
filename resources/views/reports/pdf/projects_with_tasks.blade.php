@@ -29,9 +29,37 @@
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Laporan Project dengan Tugas Per User</h1>
+    <table width="100%" style="border-bottom: 2px solid #00bcd4; padding-bottom: 10px; margin-bottom: 20px;">
+    <tr>
+        <!-- Logo Perusahaan -->
+        <td style="width: 20%; vertical-align: top;">
+            <img src="{{ public_path('img/tmb_logo.png') }}" alt="TMB Logo" style="width: 100px;">
+        </td>
+
+         <!-- Nama dan Alamat Perusahaan (Tengah) -->
+        <td style="width: 110%; text-align: center;">
+            <div style="font-size: 20px; font-weight: bold;">PT. Tekno Maju Bermartabat</div>
+            <div style="font-size: 14px;">
+                Jl. Magna Terrace Block mc / 107. Summarecon, Rancabolang, Gedebage, <br>
+                Kota. Bandung, Jawa Barat, 40295
+            </div>
+        </td>
+        <!-- Kontak Perusahaan -->
+        <td style="width: 40%; text-align: right; vertical-align: top;">
+            <div style="font-size: 18px; font-weight: bold; color: #00bcd4;">Contact Us</div>
+            <div style="font-size: 14px; color: #00bcd4;">+6285220893943</div>
+        </td>
+    </tr>
+</table>
+
+</table>
+
+    <div class="header" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1 style="margin: 0;">Laporan Project dengan Tugas Per User</h1>
     </div>
+    </div>
+
     
     @forelse ($projects as $project)
     <div class="project-info">
@@ -47,11 +75,21 @@
         <p>
             <strong>Deskripsi Project:</strong> {{ $project->description ?? 'Tidak ada' }}
         </p>
-        <p>
+       <p>
             <strong>Tanggal Mulai:</strong> {{ $project->start_date->format('d M Y') }} | 
             <strong>Tanggal Selesai:</strong> {{ $project->end_date->format('d M Y') }} | 
-            <strong>Progress:</strong> {{ $project->stats['completion_percentage'] }}%
+            <strong>Progress:</strong> {{ $project->stats['completion_percentage'] }}% |
+            <strong>Periode:</strong>
+             @if(!empty($filter_period['start']) && !empty($filter_period['end']))
+                 {{ $filter_period['start'] }} - {{ $filter_period['end'] }}
+             @elseif(!empty($project->earliestTaskDate) && !empty($project->latestTaskDate))
+                 {{ \Carbon\Carbon::parse($project->earliestTaskDate)->format('d M Y') }} -
+                 {{ \Carbon\Carbon::parse($project->latestTaskDate)->format('d M Y') }}
+             @else
+                Selama Project Dimulai sampai Saat ini 
+            @endif
         </p>
+
         <p>
             <strong>Total Tugas:</strong> {{ $project->stats['total_tasks'] }} | 
             <strong>Selesai:</strong> {{ $project->stats['completed_tasks'] }} | 
@@ -62,9 +100,7 @@
     
     @if(count($project->tasksByUser) > 0)
         <!-- Logo TMB -->
-        <div class="logo">
-            <img src="{{ public_path('img/tmb_logo.png') }}" alt="TMB Logo">
-        </div>
+        
         
         @foreach($project->tasksByUser as $userId => $userTasks)
             @php $userTeam = $userTasks->first()->assignedUser; @endphp
@@ -118,7 +154,7 @@
     </div>
     
     <div class="footer">
-        <p>Task Management System &copy; {{ date('Y') }}</p>
+        <p>Task Management System-PT.Tekno Maju Bermartabat &copy; {{ date('Y') }}</p>
     </div>
 </body>
 </html>
